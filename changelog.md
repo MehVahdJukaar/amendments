@@ -1,1 +1,2 @@
 - minor fixes
+- compat with supplementaries redstone wall lantern
