@@ -6,7 +6,7 @@ import com.llamalad7.mixinextras.sugar.Local;
 import com.llamalad7.mixinextras.sugar.Share;
 import com.llamalad7.mixinextras.sugar.ref.LocalRef;
 import com.mojang.blaze3d.pipeline.RenderPipeline;
-import net.mehvahdjukaar.amendments.AmendmentsClient;
+import net.mehvahdjukaar.amendments.client.HotbarSelectionAnimation;
 import net.mehvahdjukaar.amendments.configs.ClientConfigs;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.gui.Gui;
@@ -42,11 +42,11 @@ public abstract class GuiMixin {
         double speed = ClientConfigs.HOTBAR_SLOT_ANIMATION_SPEED.get();
         int selected = player.getInventory().getSelectedSlot();
         float animatedSlot = speed <= 0 ? selected :
-                AmendmentsClient.getHotbarSlotAnimation(selected, speed, deltaTracker.getRealtimeDeltaTicks());
+                HotbarSelectionAnimation.getHotbarSlotAnimation(selected, speed, deltaTracker.getRealtimeDeltaTicks());
         //drawn after the
 
         //TODO: check again. quite hacky
-        drawAction.set(() -> {
+        Runnable draw = () -> {
             float offset = (animatedSlot - selected) * 20;
             boolean wrappingOverEdge = animatedSlot > 8;
 
@@ -62,7 +62,9 @@ public abstract class GuiMixin {
             }
             pose.popMatrix();
             if (wrappingOverEdge) graphics.disableScissor();
-        });
+        };
+        if (HotbarSelectionAnimation.isSelectionOnBackground()) draw.run();
+        else drawAction.set(draw);
     }
 
     @Inject(method = "extractItemHotbar", at = @At("RETURN"))
