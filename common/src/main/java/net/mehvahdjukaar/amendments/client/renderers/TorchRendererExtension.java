@@ -24,12 +24,28 @@ import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.phys.Vec3;
+import org.joml.Quaternionf;
 import org.joml.Vector3f;
 
 public class TorchRendererExtension implements IThirdPersonAnimationProvider, IThirdPersonSpecialItemRenderer, IFirstPersonSpecialItemRenderer {
 
     private static final Vec3 TORCH_PARTICLE_OFFSET = new Vec3(0, 0.16, 0);
+
+    private final BlockState heldState;
+    private final Identifier flameTexture;
+
+    public TorchRendererExtension(Item item) {
+        Item modelItem = item == CompatObjects.SCONCE_LEVER.get() ? CompatObjects.SCONCE.get() : item;
+        BlockState state = ((BlockItem) modelItem).getBlock().defaultBlockState();
+        if (state.hasProperty(BlockStateProperties.LIT)) {
+            state = state.setValue(BlockStateProperties.LIT, true);
+        }
+        this.heldState = state;
+
+        this.flameTexture = HeldItemRenderUtils.getFlameTexture(Utils.getID(item));
+    }
 
     @Override
     public Result poseArm(ItemStack stack, HumanoidModel<?> model, HumanoidRenderState state, HumanoidArm humanoidArm) {
@@ -58,11 +74,10 @@ public class TorchRendererExtension implements IThirdPersonAnimationProvider, IT
 
         poseStack.translate(0, 3 / 16f, 2 / 16f);
 
-        HeldBlockModel.submit(torchState(stack), poseStack, collector, light);
+        HeldBlockModel.submit(heldState, poseStack, collector, light);
 
-        if (ClientConfigs.TORCH_HOLDING_FLAME.get() && !state.isInWater) {
-            HeldFlame.submit(poseStack, collector, getFlameTexture(stack), TORCH_PARTICLE_OFFSET, 4, state.ageInTicks,
-                    HeldItemRenderUtils.getCameraBillboardRotation());
+        if (hasFlame(state.isInWater)) {
+            renderFlame(poseStack, collector, state.ageInTicks, HeldItemRenderUtils.getCameraBillboardRotation());
         }
 
         poseStack.popPose();
@@ -94,26 +109,21 @@ public class TorchRendererExtension implements IThirdPersonAnimationProvider, IT
 
         poseStack.scale(scale, scale, scale);
 
-        HeldBlockModel.submit(torchState(stack), poseStack, collector, light);
+        HeldBlockModel.submit(heldState, poseStack, collector, light);
 
-        if (ClientConfigs.TORCH_HOLDING_FLAME.get() && !player.isInWater()) {
-            HeldFlame.submit(poseStack, collector, getFlameTexture(stack), TORCH_PARTICLE_OFFSET, 4,
-                    player.tickCount + partialTicks, HeldItemRenderUtils.getHandBillboardRotation());
+        if (hasFlame(player.isInWater())) {
+            renderFlame(poseStack, collector, player.tickCount + partialTicks, HeldItemRenderUtils.getHandBillboardRotation());
         }
 
         poseStack.popPose();
         return true;
     }
 
-    private static BlockState torchState(ItemStack itemStack) {
-        Item item = itemStack.getItem();
-        if (item == CompatObjects.SCONCE_LEVER.get()) {
-            item = CompatObjects.SCONCE.get();
-        }
-        return ((BlockItem) item).getBlock().defaultBlockState();
+    protected boolean hasFlame(boolean inWater) {
+        return ClientConfigs.TORCH_HOLDING_FLAME.get() && !inWater;
     }
 
-    private static Identifier getFlameTexture(ItemStack stack) {
-        return HeldItemRenderUtils.getFlameTexture(Utils.getID(stack.getItem()));
+    protected void renderFlame(PoseStack poseStack, SubmitNodeCollector collector, float ageInTicks, Quaternionf billboardRot) {
+        HeldFlame.submit(poseStack, collector, flameTexture, TORCH_PARTICLE_OFFSET, 4, ageInTicks, billboardRot);
     }
 }

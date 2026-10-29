@@ -8,6 +8,7 @@ import com.llamalad7.mixinextras.sugar.ref.LocalRef;
 import com.mojang.blaze3d.pipeline.RenderPipeline;
 import net.mehvahdjukaar.amendments.client.HotbarSelectionAnimation;
 import net.mehvahdjukaar.amendments.configs.ClientConfigs;
+import net.mehvahdjukaar.amendments.configs.OpaqueBehavior;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.gui.Gui;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -35,7 +36,9 @@ public abstract class GuiMixin {
                                     Operation<Void> original, @Local Player player,
                                     @Local(argsOnly = true) DeltaTracker deltaTracker,
                                     @Share("drawAction") LocalRef<Runnable> drawAction) {
-        if (sprite != HOTBAR_SELECTION_SPRITE) {
+        boolean opaque = HotbarSelectionAnimation.isSelectionOnBackground();
+        var opaqueBehavior = ClientConfigs.HOTBAR_SLOT_OPAQUE_BEHAVIOR.get();
+        if (sprite != HOTBAR_SELECTION_SPRITE || (opaque && opaqueBehavior == OpaqueBehavior.TURNS_OFF)) {
             original.call(graphics, pipeline, sprite, x, y, width, height);
             return;
         }
@@ -63,7 +66,7 @@ public abstract class GuiMixin {
             pose.popMatrix();
             if (wrappingOverEdge) graphics.disableScissor();
         };
-        if (HotbarSelectionAnimation.isSelectionOnBackground()) draw.run();
+        if (opaque && opaqueBehavior == OpaqueBehavior.IN_BACKGROUND) draw.run();
         else drawAction.set(draw);
     }
 

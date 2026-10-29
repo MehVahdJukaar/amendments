@@ -49,7 +49,7 @@ public abstract class ServerGamePacketListenerMixin {
     //for mods that have pets that cant follow meaning we probably sholdnt teleport them
     @Unique
     private static boolean amendments$canFollowsOwner(TamableAnimal pet) {
-        if (pet.getType().is(ModTags.PETS_FOLLOW_TELEPORTS_WHITELIST)) return true;
+        if (pet.getType().builtInRegistryHolder().is(ModTags.PETS_FOLLOW_TELEPORTS_WHITELIST)) return true;
         for (var wrapped : ((MobAccessor) pet).amendments$getGoalSelector().getAvailableGoals()) {
             if (wrapped.getGoal() instanceof FollowOwnerGoal) return true;
         }
