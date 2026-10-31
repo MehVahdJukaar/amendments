@@ -58,7 +58,6 @@
     "BellRendererMixin",
     "BellRenderStateMixin",
     "BookEditScreenAccessor",
-    "CompatEBEMixin",
     "DragonBreathParticleMixin",
     "CompatFarmersDelightHangingSignMixin",
     "CompatFarmersDelightSignRendererMixin",

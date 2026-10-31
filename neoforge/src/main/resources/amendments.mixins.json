@@ -6,6 +6,7 @@
   "mixins": [
   ],
   "client": [
+    "CompatEBEMixin"
   ],
   "injectors": {
     "defaultRequire": 1

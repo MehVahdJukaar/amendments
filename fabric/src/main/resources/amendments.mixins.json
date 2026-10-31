@@ -6,6 +6,9 @@
   "mixins": [
     "SelfCauldronMixin"
   ],
+  "client": [
+    "CompatEBEMixin"
+  ],
   "injectors": {
     "defaultRequire": 1
   },
