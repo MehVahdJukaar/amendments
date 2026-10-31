@@ -38,6 +38,7 @@ dependencies {
     //modImplementation("curse.maven:caverns-and-chasms-438005:8155745")
     //modCompileOnly("curse.maven:configured-457570:5101367")
     //modCompileOnly("curse.maven:rats-323596:4802123")
+    //modImplementation("curse.maven:environmental-388992:7122147")
     //modImplementation("curse.maven:skinned-lanterns-414154:6821878")
     //modImplementation("curse.maven:twigs-469410:8191595")
     //modCompileOnly("curse.maven:spelunkery-790530:5043883")
