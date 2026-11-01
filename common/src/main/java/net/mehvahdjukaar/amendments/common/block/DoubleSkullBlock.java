@@ -2,12 +2,14 @@ package net.mehvahdjukaar.amendments.common.block;
 
 import net.mehvahdjukaar.amendments.common.tile.DoubleSkullBlockTile;
 import net.mehvahdjukaar.amendments.reg.ModRegistry;
+import net.mehvahdjukaar.candlelight.api.VirtualOverride;
 import net.mehvahdjukaar.moonlight.api.block.IRotatable;
 import net.mehvahdjukaar.moonlight.api.util.Utils;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.*;
 import net.minecraft.world.level.block.Block;
@@ -19,6 +21,7 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.loot.LootParams;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
+import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
@@ -76,6 +79,21 @@ public class DoubleSkullBlock extends SkullBlock implements IRotatable {
             return tile.getSkullItem();
         }
         return super.getCloneItemStack(level, pos, state, includeData);
+    }
+
+    @VirtualOverride("neoforge")
+    public ItemStack getCloneItemStack(LevelReader level, BlockPos pos, BlockState state, boolean includeData, Player player) {
+        if (level.getBlockEntity(pos) instanceof DoubleSkullBlockTile tile) {
+            return isPickingTopHalf(player, pos) ? tile.getSkullItemUp() : tile.getSkullItem();
+        }
+        return super.getCloneItemStack(level, pos, state, includeData);
+    }
+
+    //pick block doesnt pass the hit anymore so we redo the raycast...
+    //we could possibly dorp the feature tbh
+    public static boolean isPickingTopHalf(Player player, BlockPos pos) {
+        HitResult hit = player.pick(player.blockInteractionRange(), 1, false);
+        return hit.getLocation().y - pos.getY() > 0.5d;
     }
 
     @Override

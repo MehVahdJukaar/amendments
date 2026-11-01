@@ -16,7 +16,7 @@ import org.joml.Vector3f;
 class HeldFlame {
 
     //TODO: fix for animated particles
-    static void submit(PoseStack poseStack, SubmitNodeCollector collector, Identifier texture,
+    public static void submit(PoseStack poseStack, SubmitNodeCollector collector, Identifier texture,
                        Vec3 offset, float size, float ageInTicks, Quaternionf billboardRot) {
         float period = 20;
         float t = (ageInTicks % period) / period;

@@ -6,6 +6,7 @@ import it.unimi.dsi.fastutil.ints.Int2ObjectMaps;
 import net.mehvahdjukaar.amendments.common.tile.CandleSkullBlockTile;
 import net.mehvahdjukaar.amendments.configs.CommonConfigs;
 import net.mehvahdjukaar.amendments.reg.ModRegistry;
+import net.mehvahdjukaar.candlelight.api.VirtualOverride;
 import net.mehvahdjukaar.moonlight.api.block.ILightable;
 import net.mehvahdjukaar.moonlight.api.block.IWashable;
 import net.mehvahdjukaar.moonlight.api.set.BlocksColorAPI;
@@ -127,6 +128,14 @@ public abstract class AbstractCandleSkullBlock extends AbstractCandleBlock imple
     protected ItemStack getCloneItemStack(LevelReader level, BlockPos pos, BlockState state, boolean includeData) {
         if (level.getBlockEntity(pos) instanceof CandleSkullBlockTile tile) {
             return tile.getSkullItem();
+        }
+        return super.getCloneItemStack(level, pos, state, includeData);
+    }
+
+    @VirtualOverride("neoforge")
+    public ItemStack getCloneItemStack(LevelReader level, BlockPos pos, BlockState state, boolean includeData, Player player) {
+        if (level.getBlockEntity(pos) instanceof CandleSkullBlockTile tile) {
+            return DoubleSkullBlock.isPickingTopHalf(player, pos) ? tile.getCandle().getCloneItemStack(level, pos, includeData) : tile.getSkullItem();
         }
         return super.getCloneItemStack(level, pos, state, includeData);
     }
