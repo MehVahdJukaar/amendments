@@ -2,7 +2,10 @@ package net.mehvahdjukaar.amendments.client.renderers;
 
 import com.mojang.math.Axis;
 import com.mojang.math.Transformation;
+import net.mehvahdjukaar.amendments.client.gui.GuiSignBlockRenderer;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.renderer.blockentity.state.SignRenderState;
+import net.minecraft.core.Direction;
 import net.minecraft.world.level.block.StandingSignBlock;
 import net.minecraft.world.level.block.WallSignBlock;
 import net.minecraft.world.level.block.state.BlockState;
@@ -28,6 +31,18 @@ public class SignRendererExtension {
         state.transformations = new SignRenderState.SignTransformations(state.transformations.body(),
                 textTransformation(angle, wall, true), textTransformation(angle, wall, false));
         ((ExtendedSignRenderState) state).amendments$setPixelConsistent(true);
+    }
+
+    public static void renderSignBlockModelInGui(GuiGraphicsExtractor graphics, boolean isWall, BlockState state, int screenWidth) {
+        if (isWall) {
+            state = state.setValue(WallSignBlock.FACING, Direction.SOUTH);
+        } else {
+            state = state.setValue(StandingSignBlock.ROTATION, 0);
+        }
+
+        int centerX = screenWidth / 2;
+        graphics.guiRenderState.addPicturesInPictureState(new GuiSignBlockRenderer.State(state, isWall,
+                centerX - 48, 56, centerX + 48, 168, graphics.scissorStack.peek()));
     }
 
     private static Transformation textTransformation(float angle, boolean wall, boolean front) {

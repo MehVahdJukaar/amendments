@@ -10,6 +10,7 @@ import net.mehvahdjukaar.amendments.client.colors.CrossbowArrowTint;
 import net.mehvahdjukaar.amendments.client.colors.MimicBlockColor;
 import net.mehvahdjukaar.amendments.client.colors.SoftFluidColor;
 import net.mehvahdjukaar.amendments.client.colors.WaterCauldronColor;
+import net.mehvahdjukaar.amendments.client.gui.GuiSignBlockRenderer;
 import net.mehvahdjukaar.amendments.client.gui.LecternBookEditScreen;
 import net.mehvahdjukaar.amendments.client.model.*;
 import net.mehvahdjukaar.amendments.client.particles.*;
@@ -145,6 +146,7 @@ public class AmendmentsClient {
 
         ClientHelper.addClientSetup(AmendmentsClient::setup);
         ClientHelper.addRenderPipelineRegistration(e -> e.register(ModRenderTypes.ENTITY_LIT_PIPELINE));
+        ClientHelper.addPictureInPictureRendererRegistration(e -> e.register(GuiSignBlockRenderer.State.class, GuiSignBlockRenderer::new));
         ClientHelper.addBlockEntityRenderersRegistration(AmendmentsClient::registerTileRenderers);
         ClientHelper.addBlockModelRegistration(AmendmentsClient::registerBlockModels);
         ClientHelper.addBlockColorsRegistration(AmendmentsClient::registerBlockColors);

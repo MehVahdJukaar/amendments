@@ -63,6 +63,7 @@
     "MerchantScreenMixin",
     "SignRenderStateMixin",
     "SignRendererAccessor",
+    "SignEditScreenMixin",
     "SignRendererMixin",
     "StandingSignRendererMixin",
     "SkullBlockRendererMixin",
