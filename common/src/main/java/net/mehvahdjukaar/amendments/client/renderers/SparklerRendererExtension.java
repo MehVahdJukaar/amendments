@@ -26,7 +26,7 @@ public class SparklerRendererExtension extends TorchRendererExtension {
     //the lit texture has no spark baked in like torches do
     @Override
     protected boolean hasFlame(boolean inWater) {
-        return true;
+        return !inWater;
     }
 
     @Override

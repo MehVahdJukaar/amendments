@@ -33,16 +33,23 @@ public class TorchRendererExtension implements IThirdPersonAnimationProvider, IT
 
     private static final Vec3 TORCH_PARTICLE_OFFSET = new Vec3(0, 0.16, 0);
 
-    private final BlockState heldState;
+
+    private final BlockState litState;
+    private final BlockState offState;
+    private final boolean burns;
     private final Identifier flameTexture;
 
     public TorchRendererExtension(Item item) {
         Item modelItem = item == CompatObjects.SCONCE_LEVER.get() ? CompatObjects.SCONCE.get() : item;
         BlockState state = ((BlockItem) modelItem).getBlock().defaultBlockState();
+        this.burns = item != CompatObjects.GLOW_INK_TORCH.get();
         if (state.hasProperty(BlockStateProperties.LIT)) {
-            state = state.setValue(BlockStateProperties.LIT, true);
+            this.litState = state.setValue(BlockStateProperties.LIT, true);
+            this.offState = burns ? state.setValue(BlockStateProperties.LIT, false) : this.litState;
+        } else {
+            this.litState = state;
+            this.offState = state;
         }
-        this.heldState = state;
 
         this.flameTexture = HeldItemRenderUtils.getFlameTexture(Utils.getID(item));
     }
@@ -74,7 +81,7 @@ public class TorchRendererExtension implements IThirdPersonAnimationProvider, IT
 
         poseStack.translate(0, 3 / 16f, 2 / 16f);
 
-        HeldBlockModel.submit(heldState, poseStack, collector, light);
+        renderTorchModel(state.isInWater, poseStack, collector, light);
 
         if (hasFlame(state.isInWater)) {
             renderFlame(poseStack, collector, state.ageInTicks, HeldItemRenderUtils.getCameraBillboardRotation());
@@ -109,7 +116,7 @@ public class TorchRendererExtension implements IThirdPersonAnimationProvider, IT
 
         poseStack.scale(scale, scale, scale);
 
-        HeldBlockModel.submit(heldState, poseStack, collector, light);
+        renderTorchModel(player.isInWater(), poseStack, collector, light);
 
         if (hasFlame(player.isInWater())) {
             renderFlame(poseStack, collector, player.tickCount + partialTicks, HeldItemRenderUtils.getHandBillboardRotation());
@@ -119,8 +126,12 @@ public class TorchRendererExtension implements IThirdPersonAnimationProvider, IT
         return true;
     }
 
+    private void renderTorchModel(boolean inWater, PoseStack poseStack, SubmitNodeCollector collector, int light) {
+        HeldBlockModel.submit(inWater ? offState : litState, poseStack, collector, light);
+    }
+
     protected boolean hasFlame(boolean inWater) {
-        return ClientConfigs.TORCH_HOLDING_FLAME.get() && !inWater;
+        return burns && ClientConfigs.TORCH_HOLDING_FLAME.get() && !inWater;
     }
 
     protected void renderFlame(PoseStack poseStack, SubmitNodeCollector collector, float ageInTicks, Quaternionf billboardRot) {
