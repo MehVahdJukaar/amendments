@@ -5,6 +5,7 @@ import net.mehvahdjukaar.amendments.AmendmentsClient;
 import net.mehvahdjukaar.amendments.client.renderers.ExtendedSignRenderState;
 import net.mehvahdjukaar.amendments.client.renderers.HangingSignRenderData;
 import net.mehvahdjukaar.amendments.client.renderers.HangingSignRendererExtension;
+import net.mehvahdjukaar.moonlight.api.misc.OptionalMixin;
 import net.mehvahdjukaar.moonlight.api.platform.PlatHelper;
 import net.minecraft.client.model.Model;
 import net.minecraft.client.model.geom.ModelPart;
@@ -33,6 +34,7 @@ import vectorwing.farmersdelight.client.renderer.state.HangingCanvasSignRenderSt
 import java.util.List;
 
 @Pseudo
+@OptionalMixin("vectorwing.farmersdelight.client.renderer.AbstractCanvasSignRenderer")
 @Mixin(HangingCanvasSignRenderer.class)
 public abstract class CompatFarmersDelightHangingSignMixin extends AbstractCanvasSignRenderer<HangingCanvasSignRenderState> {
 

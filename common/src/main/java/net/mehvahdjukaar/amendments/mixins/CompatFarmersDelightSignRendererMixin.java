@@ -3,6 +3,7 @@ package net.mehvahdjukaar.amendments.mixins;
 import net.mehvahdjukaar.amendments.client.renderers.ExtendedSignRenderState;
 import net.mehvahdjukaar.amendments.client.renderers.SignRendererExtension;
 import net.mehvahdjukaar.amendments.configs.ClientConfigs;
+import net.mehvahdjukaar.moonlight.api.misc.OptionalMixin;
 import net.minecraft.client.renderer.feature.ModelFeatureRenderer;
 import net.minecraft.world.level.block.entity.SignBlockEntity;
 import net.minecraft.world.phys.Vec3;
@@ -15,7 +16,9 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import vectorwing.farmersdelight.client.renderer.StandingCanvasSignRenderer;
 import vectorwing.farmersdelight.client.renderer.state.StandingCanvasSignRenderState;
 
+//TODO: add back on proper fd port.
 @Pseudo
+@OptionalMixin("vectorwing.farmersdelight.client.renderer.state.StandingCanvasSignRenderState")
 @Mixin(StandingCanvasSignRenderer.class)
 public abstract class CompatFarmersDelightSignRendererMixin {
 
