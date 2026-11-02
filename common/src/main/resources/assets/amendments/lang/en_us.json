@@ -312,5 +312,15 @@
   "amendments.configuration.hotbar_slot_animation.wrap": "Wrap",
   "amendments.configuration.hotbar_slot_animation.wrap.description": "If the hotbar slot animation wraps around the edges",
   "amendments.configuration.hotbar_slot_animation.opaque_behavior": "Opaque Behavior",
-  "amendments.configuration.hotbar_slot_animation.opaque_behavior.description": "What the animation does when the selection texture is opaque. NONE keeps it on top of the items, IN_BACKGROUND moves it behind them, TURNS_OFF disables the animation"
+  "amendments.configuration.hotbar_slot_animation.opaque_behavior.description": "What the animation does when the selection texture is opaque. NONE keeps it on top of the items, IN_BACKGROUND moves it behind them, TURNS_OFF disables the animation",
+  "amendments.configuration.threading_water_swim": "Threading Water Swim",
+  "amendments.configuration.threading_water_swim.surface_swimming": "Surface Swimming",
+  "amendments.configuration.threading_water_swim.surface_swimming.description": "Holding jump in water keeps players at the surface with their head out instead of bobbing up and down",
+  "amendments.configuration.threading_water_swim.surface_auto_float": "Surface Auto Float",
+  "amendments.configuration.threading_water_swim.surface_auto_float.description": "Float at the surface automatically, without holding jump. Sneak to dive",
+  "amendments.configuration.threading_water_swim.water_jump_needs_depth": "Water Jump Needs Depth",
+  "amendments.configuration.threading_water_swim.water_jump_needs_depth.description": "Makes players able to only push themselves up in water when they deep enough in water up to their chest or next to a ledge",
+  "amendments.configuration.threading_water_swim.enabled.description": "Players and humanoid mobs move their arms and legs like swimming when upright in water",
+  "amendments.configuration.threading_water_swim.leg_splay": "Leg Splay",
+  "amendments.configuration.threading_water_swim.leg_splay.description": "Spread legs a bit sideways while swimming upright"
 }

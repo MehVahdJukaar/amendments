@@ -63,6 +63,7 @@
     "CompatFarmersDelightSignRendererMixin",
     "GuiMixin",
     "HangingSignRendererMixin",
+    "HumanoidModelMixin",
     "MerchantScreenMixin",
     "SignRenderStateMixin",
     "SignRendererAccessor",

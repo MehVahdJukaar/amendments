@@ -4,6 +4,7 @@
   "compatibilityLevel": "JAVA_21",
   "package": "net.mehvahdjukaar.amendments.mixins.neoforge",
   "mixins": [
+    "LivingEntityWaterJumpMixin"
   ],
   "client": [
     "CompatEBEMixin"
