@@ -17,6 +17,7 @@ import net.minecraft.client.resources.model.cuboid.ItemTransform;
 import net.minecraft.client.renderer.entity.state.AvatarRenderState;
 import net.minecraft.client.renderer.entity.state.HumanoidRenderState;
 import net.minecraft.resources.Identifier;
+import net.minecraft.util.LightCoordsUtil;
 import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.HumanoidArm;
@@ -127,7 +128,11 @@ public class TorchRendererExtension implements IThirdPersonAnimationProvider, IT
     }
 
     private void renderTorchModel(boolean inWater, PoseStack poseStack, SubmitNodeCollector collector, int light) {
-        HeldBlockModel.submit(inWater ? offState : litState, poseStack, collector, light);
+        boolean doused = burns && inWater;
+        BlockState state = inWater ? offState : litState;
+        int selfLight = doused ? 0 : state.getLightEmission();
+        int blockLight = Math.max(LightCoordsUtil.block(light), selfLight);
+        HeldBlockModel.submit(state, poseStack, collector, LightCoordsUtil.pack(blockLight, LightCoordsUtil.sky(light)));
     }
 
     protected boolean hasFlame(boolean inWater) {
