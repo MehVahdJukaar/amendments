@@ -58,9 +58,16 @@ public class JukeboxTileRenderer implements BlockEntityRenderer<JukeboxBlockEnti
         if (state.record == null) return;
 
         poseStack.pushPose();
-        poseStack.translate(0.5, 15.25 / 16f, 0.5);
         if (ClientConfigs.JUKEBOX_SPIN.get()) {
+            Vec3 pivot = ClientConfigs.JUKEBOX_SPIN_PIVOT.get();
+            poseStack.translate(pivot.x / 16, pivot.y / 16, pivot.z / 16);
             poseStack.mulPose(Axis.YP.rotationDegrees(state.rotation));
+            poseStack.translate((8 - pivot.x) / 16, (15.25 - pivot.y) / 16, (8 - pivot.z) / 16);
+        } else {
+            if (ClientConfigs.JUKEBOX_MODEL.get()) {
+                // poseStack.translate(0, -0.5 / 16f, 0);
+            }
+            poseStack.translate(0.5, 15.25 / 16f, 0.5);
         }
         poseStack.mulPose(RotHlpr.X90);
 
