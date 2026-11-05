@@ -16,13 +16,14 @@ public class WallLanternTextureGen {
 
     private static final Identifier IRON_MOUNT = Amendments.res("block/wall_lanterns/wall_lantern");
     private static final Identifier GOLD_MOUNT = Amendments.res("block/wall_lanterns/wall_lantern_gold");
+    private static final Identifier LIVING_MOUNT = Amendments.res("block/wall_lanterns/wall_lantern_living");
 
     private static final Map<Identifier, Identifier> HANDMADE_MOUNTS = Map.of(
             Identifier.fromNamespaceAndPath("suppsquared", "crimson_lantern"), GOLD_MOUNT,
             Identifier.fromNamespaceAndPath("enderscape", "bulb_lantern"), IRON_MOUNT,
             Identifier.fromNamespaceAndPath("bountifulfares", "feldspar_lantern"), IRON_MOUNT,
             Identifier.fromNamespaceAndPath("goodending", "firefly_lantern"), IRON_MOUNT,
-            Identifier.fromNamespaceAndPath("dungeonsdelight", "living_lantern"), IRON_MOUNT,
+            Identifier.fromNamespaceAndPath("dungeonsdelight", "living_lantern"), LIVING_MOUNT,
             Identifier.fromNamespaceAndPath("darkerdepths", "glowshroom_lantern"), IRON_MOUNT
     );
 
