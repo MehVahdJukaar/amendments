@@ -256,7 +256,7 @@ public class ClientConfigs {
         builder.pop();
         builder.pop();
 
-        builder.push("threading_water_swim");
+        builder.push("treading_water_swim");
         SURFACE_SWIM_ANIMATION = builder.icon("minecraft:water_bucket")
                 .comment("Players and humanoid mobs move their arms and legs like swimming when upright in water")
                 .mainFeature();
