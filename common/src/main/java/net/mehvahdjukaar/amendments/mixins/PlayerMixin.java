@@ -38,4 +38,11 @@ public abstract class PlayerMixin extends LivingEntity {
         }
     }
 
+
+    @ModifyExpressionValue(method = "travel", at = @At(value = "FIELD",
+            target = "Lnet/minecraft/world/entity/player/Player;jumping:Z"))
+    private boolean amendments$noSwimBreach(boolean jumping) {
+        return jumping && SurfaceSwimming.canSwimUp((Player) (Object) this);
+    }
+
 }

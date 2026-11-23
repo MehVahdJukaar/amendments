@@ -7,7 +7,8 @@
     "LivingEntityWaterJumpMixin"
   ],
   "client": [
-    "CompatEBEMixin"
+    "CompatEBEMixin",
+    "LocalPlayerSurfaceSprintMixin"
   ],
   "injectors": {
     "defaultRequire": 1
