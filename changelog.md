@@ -1,4 +1,1 @@
-- added new threading water animation when standing on water surface and not swimming
-- improved pet teleport feature
-- fixed a rendering bug with holding torch animation & added more mod compat there
-- fixed an issue with item pickup code
+- ported many recnet 1.21.1 changes to 26.1.2
