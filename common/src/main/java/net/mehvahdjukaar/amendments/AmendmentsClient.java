@@ -273,12 +273,13 @@ public class AmendmentsClient {
         mimics.addAll(List.of(ModRegistry.HANGING_FLOWER_POT.get(),
                 ModRegistry.WATERLILY_BLOCK.get()));
         mimics.addAll(ModRegistry.DOUBLE_CAKES.values());
-        event.register(MimicBlockColor.layers(), mimics.toArray(new Block[0]));
-        event.register(CarpetBlockColor.layers(), ModRegistry.CARPET_SLAB.get(), ModRegistry.CARPET_STAIRS.get());
+        event.register(MimicBlockColor.tints(), mimics.toArray(new Block[0]));
+        event.register(CarpetBlockColor.tints(), ModRegistry.CARPET_SLAB.get(), ModRegistry.CARPET_STAIRS.get());
         //event.register(new LilyBlockColor(), ModRegistry.WATERLILY_BLOCK.get());
-        event.register(List.of(new WaterCauldronColor()), Blocks.WATER_CAULDRON);
-        event.register(BrewingStandColor.layers(), Blocks.BREWING_STAND);
-        event.register(SoftFluidColor.layers(), ModRegistry.DYE_CAULDRON.get(), ModRegistry.LIQUID_CAULDRON.get());
+        //event.register(List.of(new WaterCauldronColor()), Blocks.WATER_CAULDRON);
+        event.register(WaterCauldronColor.tints(), Blocks.WATER_CAULDRON);
+        event.register(BrewingStandColor.tints(), Blocks.BREWING_STAND);
+        event.register(SoftFluidColor.tints(), ModRegistry.DYE_CAULDRON.get(), ModRegistry.LIQUID_CAULDRON.get());
     }
 
 

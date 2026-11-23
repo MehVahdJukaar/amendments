@@ -12,7 +12,7 @@ import java.util.List;
 
 public class SoftFluidColor implements BlockTintSource {
 
-    public static List<BlockTintSource> layers() {
+    public static List<BlockTintSource> tints() {
         return List.of(BLANK, new SoftFluidColor());
     }
 
@@ -25,7 +25,7 @@ public class SoftFluidColor implements BlockTintSource {
 
     @Override
     public int colorInWorld(BlockState state, BlockAndTintGetter level, BlockPos pos) {
-        if (level != null && pos != null && level.getBlockEntity(pos) instanceof ISoftFluidTankProvider bh) {
+        if (pos != null && level.getBlockEntity(pos) instanceof ISoftFluidTankProvider bh) {
             var tank = bh.getSoftFluidTank();
             if (!tank.getFluid().is(ModTags.NO_TINT_IN_CAULDRON)) {
                 return SoftFluidColors.getCachedStillColor(tank, level, pos);

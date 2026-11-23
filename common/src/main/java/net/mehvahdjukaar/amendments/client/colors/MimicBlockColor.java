@@ -14,7 +14,7 @@ public record MimicBlockColor(int tint) implements BlockTintSource {
 
     public static final int LAYERS = CarpetBlockColor.CARPET_TINT + 1;
 
-    public static List<BlockTintSource> layers() {
+    public static List<BlockTintSource> tints() {
         List<BlockTintSource> list = new ArrayList<>();
         for (int i = 0; i < LAYERS; i++) list.add(new MimicBlockColor(i));
         return list;

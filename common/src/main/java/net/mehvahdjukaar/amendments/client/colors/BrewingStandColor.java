@@ -15,7 +15,7 @@ import java.util.List;
 
 public record BrewingStandColor(int slot) implements BlockTintSource {
 
-    public static List<BlockTintSource> layers() {
+    public static List<BlockTintSource> tints() {
         List<BlockTintSource> list = new ArrayList<>();
         list.add((BlockTintSource) state -> -1);
         for (int i = 0; i < 3; i++) list.add(new BrewingStandColor(i));
@@ -29,7 +29,6 @@ public record BrewingStandColor(int slot) implements BlockTintSource {
 
     @Override
     public int colorInWorld(BlockState state, BlockAndTintGetter level, BlockPos pos) {
-        if (level == null || pos == null) return 0xffffff;
         if (!(level.getBlockEntity(pos) instanceof BrewingStandBlockEntity br)) return 0xffffff;
         ItemStack item = br.getItem(this.slot);
         PotionContents contents = item.get(DataComponents.POTION_CONTENTS);

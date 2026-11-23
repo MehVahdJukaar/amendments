@@ -13,7 +13,7 @@ public record CarpetBlockColor(int tint) implements BlockTintSource {
 
     public static final int CARPET_TINT = 16;
 
-    public static List<BlockTintSource> layers() {
+    public static List<BlockTintSource> tints() {
         List<BlockTintSource> list = new ArrayList<>();
         for (int i = 0; i <= CARPET_TINT; i++) list.add(new CarpetBlockColor(i));
         return list;
@@ -26,7 +26,6 @@ public record CarpetBlockColor(int tint) implements BlockTintSource {
 
     @Override
     public int colorInWorld(BlockState state, BlockAndTintGetter level, BlockPos pos) {
-        if (level == null || pos == null) return -1;
         if (!(level.getBlockEntity(pos) instanceof CarpetedBlockTile tile)) return -1;
 
         if (this.tint == CARPET_TINT) {

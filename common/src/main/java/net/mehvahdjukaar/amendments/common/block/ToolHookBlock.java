@@ -118,7 +118,7 @@ public class ToolHookBlock extends Block implements EntityBlock {
         return new ToolHookBlockTile(pos, state);
     }
 
-    @VirtualOverride("neoforge")
+    @Override
     protected ItemStack getCloneItemStack(LevelReader level, BlockPos pos, BlockState state, boolean includeData) {
         if (level.getBlockEntity(pos) instanceof ItemDisplayTile tile) {
             ItemStack i = tile.getDisplayedItem();
