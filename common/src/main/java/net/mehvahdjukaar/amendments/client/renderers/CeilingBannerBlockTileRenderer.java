@@ -24,8 +24,7 @@ import org.jetbrains.annotations.Nullable;
 
 public class CeilingBannerBlockTileRenderer implements BlockEntityRenderer<BannerBlockEntity, CeilingBannerRenderState> {
 
-    //the flag part sits at -44 on the standing model, we want it at -32 so it hangs from the bar
-    private static final float FLAG_DROP = 12 / 16f;
+    private static final float BAR_DROP = 12 / 16F;
 
     private final SpriteGetter sprites;
     private final BannerModel model;
@@ -34,6 +33,7 @@ public class CeilingBannerBlockTileRenderer implements BlockEntityRenderer<Banne
     public CeilingBannerBlockTileRenderer(BlockEntityRendererProvider.Context context) {
         this.sprites = context.sprites();
         this.model = new BannerModel(context.bakeLayer(ModelLayers.STANDING_BANNER));
+        this.model.root().getChild("pole").visible = false;
         this.flagModel = new BannerFlagModel(context.bakeLayer(ModelLayers.STANDING_BANNER_FLAG));
     }
 
@@ -67,17 +67,15 @@ public class CeilingBannerBlockTileRenderer implements BlockEntityRenderer<Banne
         poseStack.mulPose(RotHlpr.rot(state.facing));
         poseStack.scale(-0.6666667F, -0.6666667F, 0.6666667F);
 
+        poseStack.translate(0, BAR_DROP, 0);
+
         int light = state.lightCoords;
         collector.submitModel(this.model, Unit.INSTANCE, poseStack, light, OverlayTexture.NO_OVERLAY, -1,
                 Sheets.BANNER_BASE, this.sprites, 0, state.breakProgress);
-
-        poseStack.pushPose();
-        poseStack.translate(0, FLAG_DROP, 0);
         collector.submitModel(this.flagModel, state.phase, poseStack, light, OverlayTexture.NO_OVERLAY, -1,
                 Sheets.BANNER_BASE, this.sprites, 0, state.breakProgress);
         BannerRenderer.submitPatterns(this.sprites, poseStack, collector, light, OverlayTexture.NO_OVERLAY,
                 this.flagModel, state.phase, true, state.baseColor, state.patterns, state.breakProgress);
-        poseStack.popPose();
 
         poseStack.popPose();
     }
