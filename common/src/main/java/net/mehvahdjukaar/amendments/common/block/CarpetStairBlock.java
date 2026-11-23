@@ -204,7 +204,15 @@ public class CarpetStairBlock extends ModStairBlock implements EntityBlock, IRec
     }
 
     @VirtualOverride("neoforge")
-    //@Override
+    public ItemStack getCloneItemStack(LevelReader level, BlockPos pos, BlockState state, boolean includeData, Player player) {
+        if (level.getBlockEntity(pos) instanceof CarpetedBlockTile tile) {
+            return tile.getPickedBlock(player).getCloneItemStack(level, pos, includeData);
+        }
+
+        return super.getCloneItemStack(level, pos, state, includeData);
+    }
+
+    @Override
     protected ItemStack getCloneItemStack(LevelReader level, BlockPos pos, BlockState state, boolean includeData) {
         if (level.getBlockEntity(pos) instanceof CarpetedBlockTile tile) {
             BlockState mimic = tile.getHeldBlock();
@@ -235,7 +243,7 @@ public class CarpetStairBlock extends ModStairBlock implements EntityBlock, IRec
 
             BlockState newHeld = oldHeld.updateShape(world, ticks, currentPos, facing, facingPos, facingState, randomSource);
 
-            //held blocks arent real blocks so vanilla never sends them a shape update. do the other side by hand
+            // vanilla never sends held blocks a shape update, do the other side by hand
             if (otherTile != null) {
                 BlockState newFacing = facingState.updateShape(world, ticks, facingPos, facing.getOpposite(), currentPos, newHeld, randomSource);
                 if (newFacing != facingState) {

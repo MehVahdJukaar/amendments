@@ -9,6 +9,7 @@ import net.mehvahdjukaar.moonlight.api.client.model.ExtraModelData;
 import net.mehvahdjukaar.moonlight.api.client.model.ModelDataKey;
 import net.mehvahdjukaar.moonlight.api.platform.ForgeHelper;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.HolderGetter;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -16,12 +17,15 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.NbtUtils;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.HitResult;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.HashMap;
@@ -58,6 +62,14 @@ public class CarpetedBlockTile extends MimicBlockTile {
 
     public BlockState getCarpet() {
         return getHeldBlock(1);
+    }
+
+    public BlockState getPickedBlock(Player player) {
+        HitResult hit = player.pick(player.blockInteractionRange(), 1, false);
+        if (hit instanceof BlockHitResult bh && (bh.getDirection() == Direction.UP)) {
+            return getCarpet();
+        }
+        return getHeldBlock();
     }
 
     @Override

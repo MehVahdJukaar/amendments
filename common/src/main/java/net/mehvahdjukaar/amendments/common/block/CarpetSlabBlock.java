@@ -131,6 +131,14 @@ public class CarpetSlabBlock extends SlabBlock implements EntityBlock, IRecolora
     }
 
     @VirtualOverride("neoforge")
+    public ItemStack getCloneItemStack(LevelReader level, BlockPos pos, BlockState state, boolean includeData, Player player) {
+        if (level.getBlockEntity(pos) instanceof CarpetedBlockTile tile) {
+            return tile.getPickedBlock(player).getCloneItemStack(level, pos, includeData);
+        }
+        return super.getCloneItemStack(level, pos, state, includeData);
+    }
+
+    @Override
     protected ItemStack getCloneItemStack(LevelReader level, BlockPos pos, BlockState state, boolean includeData) {
         if (level.getBlockEntity(pos) instanceof CarpetedBlockTile tile) {
             BlockState mimic = tile.getHeldBlock();
