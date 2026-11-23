@@ -38,7 +38,7 @@ public class DoubleSkullBlockTileRenderer extends SkullWithWaxTileRenderer<Doubl
         if (state.upperSkull != null) {
             poseStack.translate(0, 0.5, 0);
             this.dispatcher.submit(state.upperSkull, poseStack, collector, camera);
-            this.submitWax(poseStack, collector, state.lightCoords, state.waxTexture, state.upperYaw);
+            this.submitWax(state, poseStack, collector, state.waxTexture, state.upperYaw);
         }
     }
 }

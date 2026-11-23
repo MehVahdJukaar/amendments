@@ -58,7 +58,7 @@ public class CandleSkullBlockTileRenderer extends SkullWithWaxTileRenderer<Candl
         super.submit(state, poseStack, collector, camera);
 
         if (state.hasCandle) {
-            this.submitWax(poseStack, collector, state.lightCoords, state.waxTexture, state.candleYaw);
+            this.submitWax(state, poseStack, collector, state.waxTexture, state.candleYaw);
 
             poseStack.pushPose();
             poseStack.translate(0, 0.5, 0);
