@@ -67,7 +67,6 @@ public abstract class SnowballMixin extends ThrowableItemProjectile implements I
 
     @Inject(method = "onHitEntity", at = @At("HEAD"))
     protected void amendments$addFreezing(EntityHitResult result, CallbackInfo ci) {
-        super.onHitEntity(result);
         int freeze = CommonConfigs.SNOWBALL_FREEZE.get();
         Entity entity = result.getEntity();
 

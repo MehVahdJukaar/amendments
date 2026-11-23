@@ -112,7 +112,7 @@ public class BoilingParticle extends SingleQuadParticle {
 
     @Override
     protected Layer getLayer() {
-        return Layer.OPAQUE_TERRAIN;
+        return Layer.OPAQUE;
     }
 
     public static class Provider implements ParticleProvider<SimpleParticleType> {
