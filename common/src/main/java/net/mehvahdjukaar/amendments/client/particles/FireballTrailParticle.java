@@ -34,7 +34,7 @@ public class FireballTrailParticle extends SingleQuadParticle {
 
     @Override
     public Layer getLayer() {
-        return Layer.OPAQUE_TERRAIN;
+        return Layer.OPAQUE;
     }
 
     @Override

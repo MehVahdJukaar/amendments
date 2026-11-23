@@ -46,7 +46,7 @@ public class FireballExplosionParticle extends SingleQuadParticle {
 
     @Override
     public Layer getLayer() {
-        return Layer.OPAQUE_TERRAIN;
+        return Layer.OPAQUE;
     }
 
     public static class Provider implements ParticleProvider<SimpleParticleType> {
