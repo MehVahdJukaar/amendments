@@ -1,10 +1,14 @@
 package net.mehvahdjukaar.amendments.integration;
 
+import net.mehvahdjukaar.supplementaries.client.ModMaterials;
+import net.minecraft.client.resources.model.sprite.SpriteId;
+import net.minecraft.world.item.ItemStack;
+import org.jetbrains.annotations.Nullable;
+
 public class SuppCompatClient {
 
-    //BannerPatternItem is gone and supplementaries has no 26.1.2 build yet
-    //@Nullable
-    //public static SpriteId getFlagMaterial(Level l, BannerPatternItem bannerPatternItem) {
-    //    return ModMaterials.getFlagMaterialForPatternItem(l, bannerPatternItem);
-    //}
+    @Nullable
+    public static SpriteId getFlagMaterial(ItemStack stack) {
+        return ModMaterials.getFlagMaterialForPatternItem(stack);
+    }
 }

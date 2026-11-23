@@ -88,6 +88,7 @@ subprojects {
         maven { url = uri("https://dl.cloudsmith.io/public/tslat/sbl/maven/") }
         maven { url = uri("https://maven.theillusivec4.top/") } // Curios API
         maven { url = uri("https://maven.squiddev.cc") } // CC: Tweaked
+        maven { url = uri("https://api.modrinth.com/maven") } // Modrinth
         maven { url = uri("https://maven.su5ed.dev/releases") } // SU5ED mods
         maven { url = uri("https://harleyoconnor.com/maven") } // Dynamic Trees
         maven { url = uri("https://maven.misterpemodder.com/libs-release/") } // ShulkerBoxTooltip

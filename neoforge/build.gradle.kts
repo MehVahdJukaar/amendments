@@ -10,6 +10,7 @@ neoforge {
 val moonlight_version: String by extra
 val codecui_version: String by extra
 val supplementaries_version: String by extra
+val flan_version: String by extra
 val polytone_version: String by extra
 
 dependencies {
@@ -20,10 +21,10 @@ dependencies {
     modCompileOnly("net.mehvahdjukaar:polytone-neoforge:${polytone_version}")
 
     //temp
-    compileOnly(files("/home/matteo/IdeaProjects/Supplementaries/common/build/classes/java/main"))
+    modCompileOnly("net.mehvahdjukaar:supplementaries-common:${supplementaries_version}")
     compileOnly(files("/home/matteo/IdeaProjects/FarmersDelightRefabricated-26.1/build/classes/java/main"))
 
-    //modCompileOnly("curse.maven:flan-404578:5290167")
+    modCompileOnly("maven.modrinth:flan:${flan_version}-neoforge")
     //modCompileOnly("curse.maven:new-thin-air-878379:5068247")
     //modCompileOnly("curse.maven:cave-enhancements-597562:4388535")
     //modCompileOnly("curse.maven:soul-fire-d-662413:6248772")

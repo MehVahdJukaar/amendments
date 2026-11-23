@@ -12,6 +12,7 @@ import net.minecraft.client.renderer.item.ItemModelResolver;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.TripWireHookBlock;
@@ -39,7 +40,7 @@ public class ToolHookTileRenderer implements BlockEntityRenderer<ToolHookBlockTi
         this.itemModelResolver.updateForTopItem(state.item, item, ItemDisplayContext.GUI,
                 blockEntity.getLevel(), null, (int) blockEntity.getBlockPos().asLong());
         state.facing = blockEntity.getBlockState().getValue(TripWireHookBlock.FACING);
-        state.digger = item.has(DataComponents.TOOL);
+        state.digger = item.has(DataComponents.TOOL) || item.is(ItemTags.PICKAXES) || item.is(ItemTags.AXES) || item.is(ItemTags.SHOVELS) || item.is(ItemTags.HOES);
     }
 
     @Override

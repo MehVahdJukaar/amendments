@@ -2,6 +2,8 @@ package net.mehvahdjukaar.amendments.events.behaviors;
 
 import com.google.common.collect.HashMultimap;
 import com.google.common.collect.Multimap;
+import net.mehvahdjukaar.amendments.integration.CompatHandler;
+import net.mehvahdjukaar.amendments.integration.FlanCompat;
 import net.mehvahdjukaar.moonlight.api.util.Utils;
 import net.minecraft.advancements.CriteriaTriggers;
 import net.minecraft.core.BlockPos;
@@ -29,8 +31,6 @@ import java.util.ArrayList;
 import java.util.IdentityHashMap;
 import java.util.List;
 import java.util.Map;
-
-//import net.mehvahdjukaar.amendments.integration.FlanCompat;
 
 public class InteractEvents {
 
@@ -115,9 +115,9 @@ public class InteractEvents {
 
         ItemUseOnBlock override = ITEM_USE_ON_BLOCK_HP.get(item);
         if (override != null && override.isEnabled()) {
-            //if (CompatHandler.FLAN && override.altersWorld() && !FlanCompat.canPlace(player, hit.getBlockPos())) {
-            //    return InteractionResult.PASS;
-            //}
+            if (CompatHandler.FLAN && override.altersWorld() && !FlanCompat.canPlace(player, hit.getBlockPos())) {
+                return InteractionResult.PASS;
+            }
             if (override.altersWorld() && !Utils.mayPerformBlockAction(player, hit.getBlockPos(), stack)) {
                 return InteractionResult.PASS;
             }
@@ -134,9 +134,9 @@ public class InteractEvents {
 
         for (var override : ITEM_USE_ON_BLOCK.get(item)) {
             if (override != null && override.isEnabled()) {
-                //if (CompatHandler.FLAN && override.altersWorld() && !FlanCompat.canPlace(player, hit.getBlockPos())) {
-                //    return InteractionResult.PASS;
-                //}
+                if (CompatHandler.FLAN && override.altersWorld() && !FlanCompat.canPlace(player, hit.getBlockPos())) {
+                    return InteractionResult.PASS;
+                }
                 //TODO: merge
                 if (override.altersWorld() && !Utils.mayPerformBlockAction(player, hit.getBlockPos(), stack)) {
                     return InteractionResult.PASS;
@@ -153,9 +153,9 @@ public class InteractEvents {
 
         BlockUse o = BLOCK_USE.get(state.getBlock());
         if (o != null && o.isEnabled()) {
-            //if (CompatHandler.FLAN && o.altersWorld() && !FlanCompat.canPlace(player, hit.getBlockPos())) {
-            //    return InteractionResult.PASS;
-            //}
+            if (CompatHandler.FLAN && o.altersWorld() && !FlanCompat.canPlace(player, hit.getBlockPos())) {
+                return InteractionResult.PASS;
+            }
             return o.tryPerformingAction(state, pos, level, player, hand, stack, hit);
         }
         return InteractionResult.PASS;

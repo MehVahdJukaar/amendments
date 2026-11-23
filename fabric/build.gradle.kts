@@ -10,6 +10,7 @@ fabric {
 val moonlight_version: String by extra
 val codecui_version: String by extra
 val supplementaries_version: String by extra
+val flan_version: String by extra
 val modmenu_version: String by extra
 val polytone_version: String by extra
 
@@ -20,11 +21,11 @@ dependencies {
 
     modCompileOnly("net.mehvahdjukaar:polytone-fabric:${polytone_version}")
 
-    compileOnly(files("/home/matteo/IdeaProjects/Supplementaries/common/build/classes/java/main"))
+    modCompileOnly("net.mehvahdjukaar:supplementaries-common:${supplementaries_version}")
     compileOnly(files("/home/matteo/IdeaProjects/FarmersDelightRefabricated-26.1/build/classes/java/main"))
 
     //modCompileOnly("com.jozufozu.flywheel:flywheel-forge-${flywheel_version}")
-    //modCompileOnly("curse.maven:flan-404578:5290167")
+    modCompileOnly("maven.modrinth:flan:${flan_version}-fabric")
     //modCompileOnly("curse.maven:etched-491890:5998004")
     //modCompileOnly("curse.maven:new-thin-air-878379:5068247")
     //modCompileOnly("curse.maven:quark-243121:5093415")

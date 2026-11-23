@@ -46,7 +46,7 @@ public class SignRendererExtension {
     }
 
     private static Transformation textTransformation(float angle, boolean wall, boolean front) {
-        Matrix4f matrix = new Matrix4f().translate(0.5f, 0.5f, 0.5f).rotate(Axis.YP.rotationDegrees(-angle));
+        Matrix4f matrix = new Matrix4f().translate(0.5F, 0.75f, 0.5f).rotate(Axis.YP.rotationDegrees(-angle));
         if (wall) matrix.translate(0, -0.3125f + WALL_OFFSET, -0.4375f);
         if (!front) matrix.rotate(Axis.YP.rotationDegrees(180));
         matrix.translate(TEXT_OFFSET);
