@@ -77,7 +77,7 @@ public abstract class SkullWithWaxTileRenderer<T extends EnhancedSkullBlockTile,
         //leaves the matrix rotated for wax
     }
 
-    protected void submitWax(PoseStack poseStack, SubmitNodeCollector collector, int lightCoords,
+    protected void submitWax(S state, PoseStack poseStack, SubmitNodeCollector collector,
                              @Nullable Identifier texture, float yaw) {
         if (texture == null) return;
         poseStack.pushPose();
@@ -90,7 +90,7 @@ public abstract class SkullWithWaxTileRenderer<T extends EnhancedSkullBlockTile,
         SkullModelBase.State modelState = new SkullModelBase.State();
         modelState.yRot = -yaw;
         collector.submitModel(this.overlay, modelState, poseStack, RenderTypes.entityCutoutZOffset(texture),
-                lightCoords, OverlayTexture.NO_OVERLAY, 0, null);
+                state.lightCoords, OverlayTexture.NO_OVERLAY, 0, state.breakProgress);
 
         poseStack.popPose();
     }
