@@ -46,7 +46,7 @@ public abstract class LivingEntityMixin implements ITreadingWaterSwimmer {
 
 
     //vanilla checks spot above where you were before moving so falling in fast kicks you out with just your toes wet
-    @ModifyExpressionValue(method = "travel", at = @At(value = "INVOKE", ordinal = 0,
+    @ModifyExpressionValue(method = "jumpOutOfFluid", at = @At(value = "INVOKE",
             target = "Lnet/minecraft/world/entity/LivingEntity;isFree(DDD)Z"))
     private boolean amendments$noWallKickFromToes(boolean free) {
         return free && SurfaceSwimming.canWallKick((LivingEntity) (Object) this);
@@ -55,7 +55,7 @@ public abstract class LivingEntityMixin implements ITreadingWaterSwimmer {
     @Inject(method = "updateSwimAmount", at = @At("TAIL"))
     private void amendments$tickSurfaceSwimAnimation(CallbackInfo ci) {
         LivingEntity self = (LivingEntity) (Object) this;
-        if (!self.level().isClientSide) {
+        if (!self.level().isClientSide()) {
             return;
         }
         if (amendments$surfaceSwimAnimation == null) {

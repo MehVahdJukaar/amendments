@@ -208,7 +208,7 @@ public class LecternBookEditScreen extends BookEditScreen implements MenuAccess<
     }
 
     private MultiLineEditBox pageBox() {
-        return ((BookEditScreenAccededrssor) this).getPageBox();
+        return ((BookEditScreenAccessor) this).getPageBox();
     }
 
     private void refreshPage() {

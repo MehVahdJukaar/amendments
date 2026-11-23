@@ -1,55 +1,24 @@
 package net.mehvahdjukaar.amendments.mixins;
 
 import net.mehvahdjukaar.amendments.client.TreadingWaterAnimation;
-import net.mehvahdjukaar.amendments.common.entity.ITreadingWaterSwimmer;
-import net.mehvahdjukaar.amendments.configs.ClientConfigs;
+import net.mehvahdjukaar.amendments.client.renderers.ExtendedHumanoidRenderState;
 import net.minecraft.client.model.HumanoidModel;
-import net.minecraft.world.entity.HumanoidArm;
-import net.minecraft.world.entity.LivingEntity;
-import org.jetbrains.annotations.Nullable;
+import net.minecraft.client.renderer.entity.state.HumanoidRenderState;
 import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.Shadow;
-import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(HumanoidModel.class)
-public abstract class HumanoidModelMixin<T extends LivingEntity> {
+public abstract class HumanoidModelMixin {
 
-    @Unique
-    @Nullable
-    private TreadingWaterAnimation amendments$surfaceSwimAnimation;
-    @Unique
-    private float amendments$partialTick;
+    @Inject(method = "setupAnim(Lnet/minecraft/client/renderer/entity/state/HumanoidRenderState;)V", at = @At("TAIL"))
+    private void amendments$animateSurfaceSwim(HumanoidRenderState state, CallbackInfo ci) {
+        TreadingWaterAnimation.Frame frame = ((ExtendedHumanoidRenderState) state).amendments$getTreadingWaterFrame();
 
-
-    @Shadow
-    protected abstract HumanoidArm getAttackArm(T entity);
-
-
-    @Inject(method = "prepareMobModel(Lnet/minecraft/world/entity/LivingEntity;FFF)V", at = @At("TAIL"))
-    private void amendments$cacheSurfaceSwimAmount(T entity, float limbSwing, float limbSwingAmount, float partialTick, CallbackInfo ci) {
-        amendments$surfaceSwimAnimation = ClientConfigs.SURFACE_SWIM_ANIMATION.get() ?
-                ((ITreadingWaterSwimmer) entity).amendments$getTreadingWaterAnim() : null;
-        amendments$partialTick = partialTick;
-    }
-
-
-    @Inject(method = "setupAnim(Lnet/minecraft/world/entity/LivingEntity;FFFFF)V", at = @At("TAIL"))
-    private void amendments$animateSurfaceSwim(T entity, float limbSwing, float limbSwingAmount, float ageInTicks,
-                                               float netHeadYaw, float headPitch, CallbackInfo ci) {
-        TreadingWaterAnimation animation = amendments$surfaceSwimAnimation;
-        //first person hand calls setupAnim again without prepareMobModel
-        amendments$surfaceSwimAnimation = null;
-        if (animation == null || animation.getAmount(amendments$partialTick) <= 0) {
-            return;
+        if (frame != null) {
+            frame.apply((HumanoidModel<?>) (Object) this, state);
         }
-
-        HumanoidModel<T> model = (HumanoidModel<T>) (Object) this;
-        HumanoidArm attackArm = model.attackTime > 0 ? getAttackArm(entity) : null;
-        animation.apply(model, entity, attackArm, amendments$partialTick);
     }
-
 
 }

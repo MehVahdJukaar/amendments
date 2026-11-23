@@ -43,7 +43,7 @@ public class SurfaceSwimming {
     }
 
     public static boolean canFloat(Player player) {
-        return player.isControlledByLocalInstance() && player.isAffectedByFluids()
+        return player.isLocalInstanceAuthoritative() && player.isAffectedByFluids()
                 && !player.isSwimming() && !player.getAbilities().flying && !player.isShiftKeyDown()
                 && !player.onClimbable() && !player.isFallFlying()
                 && !player.horizontalCollision;

@@ -67,6 +67,8 @@
     "GuiMixin",
     "HangingSignRendererMixin",
     "HumanoidModelMixin",
+    "HumanoidRenderStateMixin",
+    "LivingEntityRendererMixin",
     "LocalPlayerMixin",
     "MerchantScreenMixin",
     "SignRenderStateMixin",

@@ -10,9 +10,9 @@ import org.spongepowered.asm.mixin.injection.At;
 public abstract class LocalPlayerMixin {
 
     //game normally only triggers swim pose when eyes are under water
-    @ModifyExpressionValue(method = "aiStep", at = @At(value = "INVOKE",
-            target = "Lnet/minecraft/client/player/LocalPlayer;isUnderWater()Z"))
-    private boolean amendments$swimEvenFromSurface(boolean underWater) {
-        return underWater || SurfaceSwimming.canStartSwimming((LocalPlayer) (Object) this);
+    @ModifyExpressionValue(method = "isSprintingPossible", at = @At(value = "INVOKE",
+            target = "Lnet/minecraft/client/player/LocalPlayer;isInShallowWater()Z"))
+    private boolean amendments$swimEvenFromSurface(boolean shallow) {
+        return shallow && !SurfaceSwimming.canStartSwimming((LocalPlayer) (Object) this);
     }
 }

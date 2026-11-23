@@ -3,12 +3,13 @@ package net.mehvahdjukaar.amendments.client;
 import net.mehvahdjukaar.amendments.configs.ClientConfigs;
 import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.model.geom.ModelPart;
-import net.minecraft.client.player.Input;
 import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.client.renderer.entity.state.HumanoidRenderState;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.HumanoidArm;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Input;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
 
@@ -36,8 +37,8 @@ public class TreadingWaterAnimation {
 
         float wantedEffort;
         if (entity instanceof LocalPlayer player) {
-            Input input = player.input;
-            boolean paddling = input.jumping || input.shiftKeyDown || input.forwardImpulse != 0 || input.leftImpulse != 0;
+            Input input = player.input.keyPresses;
+            boolean paddling = input.jump() || input.shift() || player.input.getMoveVector().lengthSquared() != 0;
             wantedEffort = paddling ? 1 : 0;
         } else {
             //walkAnimation ignores vertical motion and water speed is way below walking speed
@@ -63,28 +64,39 @@ public class TreadingWaterAnimation {
                 && entity.getFluidHeight(FluidTags.WATER) > (entity.getBbHeight() * 0.5);
     }
 
-    public void apply(HumanoidModel<?> model, LivingEntity entity, @Nullable HumanoidArm attackArm, float partialTicks) {
+    @Nullable
+    public Frame extract(LivingEntity entity, float partialTicks) {
         float a = getAmount(partialTicks);
+        if (a <= 0) {
+            return null;
+        }
         float eff = Mth.lerp(partialTicks, prevEffort, this.effort);
         float ph = Mth.lerp(partialTicks, prevPhase, this.phase);
+        return new Frame(a, eff, ph, treading, getForwardness(entity));
+    }
 
-        if (!entity.isUsingItem()) {
-            float armAmount = a * eff;
-            float wave = 0.2f + 0.8f * eff;
-            float pitch = -0.7f + 0.2f * wave*Mth.cos(ph);
-            float armSweep = 0.3f - 0.4f * wave * Mth.sin(ph);
-            if (isArmFree(model.rightArmPose) && attackArm != HumanoidArm.RIGHT) {
-                lerpRotation(model.rightArm, armAmount, pitch, armSweep, 0.55f);
+    public record Frame(float a, float eff, float ph, float treading, float forwardness) {
+        public void apply(HumanoidModel<?> model, HumanoidRenderState state) {
+            HumanoidArm attackArm = state.attackTime > 0 ? state.attackArm : null;
+
+            if (!state.isUsingItem) {
+                float armAmount = a * eff;
+                float wave = 0.2f + 0.8f * eff;
+                float pitch = -0.7f + 0.2f * wave * Mth.cos(ph);
+                float armSweep = 0.3f - 0.4f * wave * Mth.sin(ph);
+                if (isArmFree(state.rightArmPose) && attackArm != HumanoidArm.RIGHT) {
+                    lerpRotation(model.rightArm, armAmount, pitch, armSweep, 0.55f);
+                }
+                if (isArmFree(state.leftArmPose) && attackArm != HumanoidArm.LEFT) {
+                    lerpRotation(model.leftArm, armAmount, pitch, -armSweep, -0.55f);
+                }
             }
-            if (isArmFree(model.leftArmPose) && attackArm != HumanoidArm.LEFT) {
-                lerpRotation(model.leftArm, armAmount, pitch, -armSweep, -0.55f);
-            }
+            float kick = (0.1f * treading + 0.5f * eff) * Mth.sin(ph * 1.5f);
+            float legTilt = -0.1f * treading + forwardness * Math.min(state.walkAnimationSpeed, 1) * 0.5f;
+            float splay = ClientConfigs.SURFACE_SWIM_LEG_SPLAY.get() ? 0.1F : 0;
+            lerpRotation(model.rightLeg, a, legTilt + kick, splay * 0.05f, splay);
+            lerpRotation(model.leftLeg, a, legTilt - kick, -splay * 0.05f, -splay);
         }
-        float kick = (0.1f * treading + 0.5f * eff) * Mth.sin(ph * 1.5f);
-        float legTilt = -0.1f * treading + getForwardness(entity) * Math.min(entity.walkAnimation.speed(partialTicks), 1) * 0.5f;
-        float splay = ClientConfigs.SURFACE_SWIM_LEG_SPLAY.get() ? 0.1F : 0;
-        lerpRotation(model.rightLeg, a, legTilt + kick, splay * 0.05f, splay);
-        lerpRotation(model.leftLeg, a, legTilt - kick, -splay * 0.05f, -splay);
     }
 
     private static float getForwardness(LivingEntity entity) {

@@ -5,13 +5,19 @@ import net.mehvahdjukaar.amendments.common.SurfaceSwimming;
 import net.minecraft.world.entity.Entity;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(Entity.class)
 public abstract class EntityMixin {
 
-    @ModifyExpressionValue(method = "updateSwimming", at = @At(value = "INVOKE",
-            target = "Lnet/minecraft/world/entity/Entity;isUnderWater()Z"))
-    private boolean amendments$swimEvenFromSurface(boolean underWater) {
-        return underWater || SurfaceSwimming.canStartSwimming((Entity) (Object) this);
+    // neo swaps eyes under check with its own so we cant just patch that one
+    @Inject(method = "updateSwimming", at = @At("TAIL"))
+    private void amendments$swimEvenFromSurface(CallbackInfo ci) {
+        Entity self = (Entity) (Object) this;
+
+        if (!self.isSwimming() && self.isSprinting() && SurfaceSwimming.canStartSwimming(self)) {
+            self.setSwimming(true);
+        }
     }
 }
