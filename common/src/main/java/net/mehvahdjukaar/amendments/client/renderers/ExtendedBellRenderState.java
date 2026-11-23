@@ -9,4 +9,8 @@ public interface ExtendedBellRenderState {
     BlockStateModel amendments$getConnectionModel();
 
     void amendments$setConnectionModel(@Nullable BlockStateModel model);
+
+    int amendments$getConnectionLight();
+
+    void amendments$setConnectionLight(int light);
 }

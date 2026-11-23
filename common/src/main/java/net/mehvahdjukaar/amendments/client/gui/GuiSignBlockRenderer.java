@@ -54,6 +54,7 @@ public class GuiSignBlockRenderer extends PictureInPictureRenderer<GuiSignBlockR
         poseStack.translate(-0.5f, -0.5f - 14 / 64f + (state.wall() ? 7 / 32f : 0), -0.5f - 0.125f);
 
         parts.clear();
+        random.setSeed(42);
         ClientHelper.collectModelParts(RenderUtil.getBlockModel(state.state()), null, null, state.state(), random, parts);
         VertexConsumer buffer = this.bufferSource.getBuffer(Sheets.cutoutBlockSheet());
         PoseStack.Pose pose = poseStack.last();

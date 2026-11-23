@@ -32,6 +32,7 @@ import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.client.resources.model.sprite.SpriteGetter;
 import net.minecraft.client.resources.model.sprite.SpriteId;
 import net.minecraft.core.Direction;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Style;
 import net.minecraft.util.ARGB;
 import net.minecraft.util.FormattedCharSequence;
@@ -53,10 +54,6 @@ import java.util.List;
 
 public class HangingSignRendererExtension {
 
-    // Vanilla HangingSignRenderer.TEXT_OFFSET. We use this constant directly instead of querying
-    // renderer.getTextOffset(): the @Invoker accessor doesn't reliably virtual-dispatch to FD's deeply
-    // nested HangingCanvasSignRenderer override and falls back to the standing-sign offset, throwing the
-    // text up off the sign. Every hanging sign uses the same model shape, so a fixed offset is correct here.
     private static final Vector3f TEXT_OFFSET = new Vector3f(0, -0.32F, 0.073F);
 
     private static final float TEXT_SCALE = 0.0140625F;
@@ -138,10 +135,9 @@ public class HangingSignRendererExtension {
                                              ItemModelResolver itemModels) {
         out.clear();
         if (item.isEmpty()) return null;
-        //TODO: add back. BannerPatternItem is gone in 26.1 and supplementaries isnt ported yet
-        //if (CompatHandler.SUPPLEMENTARIES && item.getItem() instanceof BannerPatternItem banner) {
-        //    return SuppCompatClient.getFlagMaterial(level, banner);
-        //}
+        if (CompatHandler.SUPPLEMENTARIES && item.has(DataComponents.PROVIDES_BANNER_PATTERNS)) {
+            return SuppCompatClient.getFlagMaterial(item);
+        }
         itemModels.updateForTopItem(out, item, ItemDisplayContext.FIXED, level, null, 0);
         return null;
     }
@@ -182,12 +178,12 @@ public class HangingSignRendererExtension {
 
         poseStack.pushPose();
         poseStack.translate(0, 0.25, 0);
-        collector.submitModelPart(board, poseStack, signType, light, overlay, signAtlas);
+        collector.submitModelPart(board, poseStack, signType, light, overlay, signAtlas, -1, state.breakProgress);
         if (data.wallSign) {
             //shorter chains so the sign can hang off a post
-            collector.submitModelPart(chains, poseStack, signType, light, overlay, signAtlas);
+            collector.submitModelPart(chains, poseStack, signType, light, overlay, signAtlas, -1, state.breakProgress);
         } else if (hangers != null) {
-            collector.submitModelPart(hangers, poseStack, signType, light, overlay, signAtlas);
+            collector.submitModelPart(hangers, poseStack, signType, light, overlay, signAtlas, -1, state.breakProgress);
         }
         poseStack.popPose();
 
@@ -210,7 +206,8 @@ public class HangingSignRendererExtension {
         poseStack.translate(0, 0.25, 0);
 
         if (plank != null) {
-            collector.submitModelPart(plank, poseStack, signType, light, overlay, signAtlas);
+            //    collector.submitModelPart(plank, poseStack, signType, light, overlay, signAtlas);
+            collector.submitModelPart(plank, poseStack, signType, light, overlay, signAtlas, -1, state.breakProgress);
         }
 
         if (data.extensionSprite != null && (data.left != null || data.right != null)) {
@@ -219,14 +216,16 @@ public class HangingSignRendererExtension {
             if (data.left != null) {
                 poseStack.pushPose();
                 poseStack.translate(1, 0, 0);
-                collector.submitModelPart(barModel.get(data.left.ordinal()), poseStack, barType, light, overlay, barAtlas);
+                // collector.submitModelPart(barModel.get(data.left.ordinal()), poseStack, barType, light, overlay, barAtlas);
+
+                collector.submitModelPart(barModel.get(data.left.ordinal()), poseStack, barType, light, overlay, barAtlas, -1, state.breakProgress);
                 poseStack.popPose();
             }
             if (data.right != null) {
                 poseStack.pushPose();
                 poseStack.mulPose(RotHlpr.Y180);
                 poseStack.translate(1, 0, 0);
-                collector.submitModelPart(barModel.get(data.right.ordinal()), poseStack, barType, light, overlay, barAtlas);
+                collector.submitModelPart(barModel.get(data.right.ordinal()), poseStack, barType, light, overlay, barAtlas, -1, state.breakProgress);
                 poseStack.popPose();
             }
         }

@@ -8,6 +8,7 @@ import net.mehvahdjukaar.amendments.configs.ClientConfigs;
 import net.mehvahdjukaar.moonlight.api.client.util.RenderUtil;
 import net.mehvahdjukaar.moonlight.api.platform.ClientHelper;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.LevelRenderer;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.block.dispatch.BlockStateModel;
 import net.minecraft.client.renderer.blockentity.BellRenderer;
@@ -45,15 +46,21 @@ public abstract class BellRendererMixin {
             };
             if (id != null) model = ClientHelper.getStandaloneModel(id);
         }
-        ((ExtendedBellRenderState) state).amendments$setConnectionModel(model);
+        var extended = (ExtendedBellRenderState) state;
+        extended.amendments$setConnectionModel(model);
+        if (model != null && tile.getLevel() != null) {
+            extended.amendments$setConnectionLight(LevelRenderer.getLightCoords(tile.getLevel(), tile.getBlockPos().below()));
+        }
     }
 
     @Inject(method = "submit", at = @At("HEAD"))
     public void amendments$submitConnection(BellRenderState state, PoseStack poseStack, SubmitNodeCollector collector,
                                             CameraRenderState camera, CallbackInfo ci) {
-        BlockStateModel model = ((ExtendedBellRenderState) state).amendments$getConnectionModel();
+        var extended = (ExtendedBellRenderState) state;
+        BlockStateModel model = extended.amendments$getConnectionModel();
         if (model == null) return;
+        amendments$random.setSeed(42);
         RenderUtil.submitBlockModel(poseStack, collector, model, Minecraft.getInstance().level, state.blockPos,
-                null, amendments$random, true, state.lightCoords, OverlayTexture.NO_OVERLAY);
+                null, amendments$random, true, extended.amendments$getConnectionLight(), OverlayTexture.NO_OVERLAY);
     }
 }

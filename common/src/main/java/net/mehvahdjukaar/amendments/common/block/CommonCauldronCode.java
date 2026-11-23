@@ -91,12 +91,11 @@ public final class CommonCauldronCode {
         }
     }
 
-    //vanilla used to have this on AbstractCauldronBlock
-    static boolean isEntityInsideContent(BlockPos pos, Entity entity, double contentHeight) {
+    public static boolean isEntityInsideContent(BlockPos pos, Entity entity, double contentHeight) {
         return entity.getY() < pos.getY() + contentHeight && entity.getBoundingBox().maxY > pos.getY() + 0.25;
     }
 
-    static VoxelShape contentShape(double contentHeight) {
+    public static VoxelShape contentShape(double contentHeight) {
         return Shapes.box(0, 0.25, 0, 1, contentHeight, 1);
     }
 

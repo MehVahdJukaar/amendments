@@ -14,10 +14,11 @@ class HeldBlockModel {
 
     private static final RandomSource RANDOM = RandomSource.create();
 
-    static void submit(BlockState state, PoseStack poseStack, SubmitNodeCollector collector, int light) {
+    public static void submit(BlockState state, PoseStack poseStack, SubmitNodeCollector collector, int light) {
         BlockStateModel model = Minecraft.getInstance().getModelManager().getBlockStateModelSet().get(state);
         poseStack.pushPose();
         poseStack.translate(-0.5, -0.5, -0.5);
+        RANDOM.setSeed(42);
         RenderUtil.submitBlockModel(poseStack, collector, model, null, null, state, RANDOM, true,
                 light, OverlayTexture.NO_OVERLAY);
         poseStack.popPose();

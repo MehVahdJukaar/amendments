@@ -5,6 +5,7 @@ import net.mehvahdjukaar.amendments.common.item.DyeBottleItem;
 import net.mehvahdjukaar.amendments.reg.ModRegistry;
 import net.mehvahdjukaar.moonlight.api.set.BlocksColorAPI;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -37,7 +38,7 @@ public class DyeBottleRecipe extends CustomRecipe {
             }
         }
         if (dyeBottle.isEmpty() || otherItem.isEmpty()) return false;
-        return otherItem.has(DataComponents.DYED_COLOR) ||
+        return otherItem.is(ItemTags.CAULDRON_CAN_REMOVE_DYE) ||
                 (BlocksColorAPI.changeColor(otherItem.getItem(),
                         DyeBottleItem.getClosestDye(dyeBottle)) != null);
     }
@@ -58,7 +59,7 @@ public class DyeBottleRecipe extends CustomRecipe {
         }
         ItemStack result;
 
-        if (leather.has(DataComponents.DYED_COLOR)) {
+        if (leather.is(ItemTags.CAULDRON_CAN_REMOVE_DYE)) {
             result = leather.copy();
 
             var colorComponent = leather.get(DataComponents.DYED_COLOR);

@@ -5,15 +5,18 @@ import com.mojang.math.Axis;
 import net.mehvahdjukaar.amendments.client.WallLanternModelsManager;
 import net.mehvahdjukaar.amendments.common.block.WallLanternBlock;
 import net.mehvahdjukaar.amendments.common.tile.WallLanternBlockTile;
+import net.mehvahdjukaar.amendments.configs.ClientConfigs;
 import net.mehvahdjukaar.moonlight.api.client.util.RenderUtil;
 import net.mehvahdjukaar.moonlight.api.client.util.RotHlpr;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.feature.ModelFeatureRenderer;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.client.renderer.texture.OverlayTexture;
+import net.minecraft.client.resources.model.geometry.BakedQuad;
 import net.minecraft.core.Direction;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.HorizontalDirectionalBlock;
@@ -54,6 +57,9 @@ public class WallLanternBlockTileRenderer implements BlockEntityRenderer<WallLan
         }
         state.lanternState = lanternState;
         state.model = WallLanternModelsManager.getLanternModel(tile.getOwnBlock().type, lanternState);
+
+        boolean hasCustomModel = state.model != RenderUtil.getBlockModel(lanternState);
+        state.entityShading = hasCustomModel || ClientConfigs.LANTERN_ENTITY_SHADING.get();
     }
 
     @Override
@@ -72,8 +78,18 @@ public class WallLanternBlockTileRenderer implements BlockEntityRenderer<WallLan
         poseStack.mulPose(new Quaternionf(RotHlpr.rot(state.facing)).conjugate());
         poseStack.translate(-0.5, -0.5, -0.5);
 
-        RenderUtil.submitBlockModel(poseStack, collector, state.model, Minecraft.getInstance().level,
-                state.blockPos, state.lanternState, this.random, true, state.lightCoords, OverlayTexture.NO_OVERLAY);
+        ClientLevel level = Minecraft.getInstance().level;
+        if (state.entityShading) {
+            this.random.setSeed(42);
+            boolean cutout = !state.model.hasMaterialFlag(BakedQuad.FLAG_TRANSLUCENT);
+            RenderUtil.submitBlockModel(poseStack, collector, state.model, level,
+                    state.blockPos, state.lanternState, random, cutout, state.lightCoords, OverlayTexture.NO_OVERLAY);
+        } else {
+            RenderUtil.submitBlock(poseStack, collector, state.lanternState, level, state.blockPos, state.blockPos);
+        }
+        if (state.breakProgress != null) {
+            collector.submitBreakingBlockModel(poseStack, state.model, 42, state.breakProgress.progress());
+        }
 
         poseStack.popPose();
         poseStack.popPose();

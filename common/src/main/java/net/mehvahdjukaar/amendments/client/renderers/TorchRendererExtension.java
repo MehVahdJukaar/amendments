@@ -29,7 +29,6 @@ import org.joml.Vector3f;
 
 public class TorchRendererExtension implements IThirdPersonAnimationProvider, IThirdPersonSpecialItemRenderer, IFirstPersonSpecialItemRenderer {
 
-    //top-center of the torch model, in centered block coords (tweak Y if the flame sits off)
     private static final Vec3 TORCH_PARTICLE_OFFSET = new Vec3(0, 0.16, 0);
 
     @Override

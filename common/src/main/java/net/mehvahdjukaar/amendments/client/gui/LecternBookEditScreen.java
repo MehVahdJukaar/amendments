@@ -11,6 +11,7 @@ import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.client.gui.screens.inventory.BookEditScreen;
 import net.minecraft.client.gui.screens.inventory.MenuAccess;
 import net.minecraft.client.input.CharacterEvent;
+import net.minecraft.client.input.KeyEvent;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
@@ -189,6 +190,16 @@ public class LecternBookEditScreen extends BookEditScreen implements MenuAccess<
         return super.charTyped(event);
     }
 
+    @Override
+    public boolean keyPressed(KeyEvent event) {
+        MultiLineEditBox box = this.pageBox();
+        if (box != null && box.isFocused() && StyledTextHelper.keyPressed(box.textField, event)) {
+            return true;
+        }
+
+        return super.keyPressed(event);
+    }
+
     public void onInkClicked() {
         //TODO: restyle the selection
     }
@@ -197,7 +208,7 @@ public class LecternBookEditScreen extends BookEditScreen implements MenuAccess<
     }
 
     private MultiLineEditBox pageBox() {
-        return ((BookEditScreenAccessor) this).getPageBox();
+        return ((BookEditScreenAccededrssor) this).getPageBox();
     }
 
     private void refreshPage() {

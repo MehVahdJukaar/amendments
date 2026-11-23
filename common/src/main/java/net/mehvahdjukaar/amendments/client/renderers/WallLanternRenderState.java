@@ -10,6 +10,7 @@ public class WallLanternRenderState extends BlockEntityRenderState {
     public @Nullable BlockStateModel model;
     public BlockState lanternState;
     public Direction facing = Direction.NORTH;
+    public boolean entityShading;
     public float angle;
     public double attachmentOffset;
 }
