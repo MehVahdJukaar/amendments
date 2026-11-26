@@ -40,7 +40,6 @@ public class ClientConfigs {
     public static final Supplier<GenMode> DYNAMIC_ASSETS_GEN_MODE;
 
     public static final Supplier<Boolean> FAST_LANTERNS;
-    public static final Supplier<Boolean> LANTERN_ENTITY_SHADING;
     public static final Supplier<Boolean> LANTERN_HOLDING;
     public static final Supplier<Boolean> LANTERN_HOLDING_UP;
     public static final Supplier<Double> LANTERN_HOLDING_SIZE;
@@ -198,9 +197,6 @@ public class ClientConfigs {
         FAST_LANTERNS = builder.comment("Makes wall lantern use a simple block model instead of the animated tile entity renderer. This will make them render much faster but will also remove the animation" +
                         "Note that this option only affect lanterns close by as the one far away render as fast by default")
                 .define("fast_lanterns", false);
-
-        LANTERN_ENTITY_SHADING = builder.comment("Shades swinging wall lanterns like an item instead of like a block. Makes them look the same on every wall, but loses ambient occlusion")
-                .define("entity_shading", true);
 
         WALL_LANTERN_CONFIG = builder.defineObject("swing_physics",
                 PendulumAnimation.Config::new,

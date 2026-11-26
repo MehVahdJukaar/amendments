@@ -3,35 +3,25 @@ package net.mehvahdjukaar.amendments.client.renderers;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
-import net.mehvahdjukaar.candlelight.api.PlatformImpl;
+import net.mehvahdjukaar.moonlight.api.client.util.RenderUtil;
 import net.mehvahdjukaar.moonlight.api.client.util.VertexUtil;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.ItemInHandRenderer;
 import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
-import net.minecraft.client.renderer.block.model.BakedQuad;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
-import net.minecraft.client.resources.model.BakedModel;
-import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.util.RandomSource;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.HumanoidArm;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.item.ItemDisplayContext;
-import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 import org.joml.Matrix4f;
 import org.joml.Quaternionf;
 import org.joml.Vector3f;
-
-import java.util.ArrayList;
-import java.util.List;
-import java.util.function.Function;
 
 public class HeldItemRenderUtils {
 
@@ -140,55 +130,13 @@ public class HeldItemRenderUtils {
         renderer.applyItemArmAttackTransform(poseStack, arm, attackAnim);
     }
 
-    public static void renderBlockModelAsItem(ItemStack stack, BlockState state, PoseStack poseStack,
-                                              MultiBufferSource buffer, int light, boolean left) {
-        Minecraft mc = Minecraft.getInstance();
-        BakedModel model = mc.getBlockRenderer().getBlockModel(state);
-        mc.getItemRenderer().render(stack, ItemDisplayContext.NONE, left, poseStack,
-                buffer, light, OverlayTexture.NO_OVERLAY, model);
-    }
-
     //like chunk does so most accurate
     public static void renderBlockModel(BlockState state, PoseStack poseStack, MultiBufferSource buffer, int light) {
-        BakedModel model = Minecraft.getInstance().getBlockRenderer().getBlockModel(state);
-
         poseStack.pushPose();
         //var dispatcher = Minecraft.getInstance().getBlockRenderer();
         //dispatcher.renderSingleBlock(state, poseStack, buffer, light, OverlayTexture.NO_OVERLAY);
         poseStack.translate(-0.5F, -0.5f, -0.5f);
-        renderModelQuads(model, state, poseStack.last(), buffer, light);
+        RenderUtil.renderBlockDetached(state, poseStack, buffer, light, OverlayTexture.NO_OVERLAY);
         poseStack.popPose();
     }
-
-
-    //neo model render_type never makes it into ItemBlockRenderTypes
-    @PlatformImpl
-    public static void renderModelQuads(BakedModel model, BlockState state, PoseStack.Pose pose,
-                                        MultiBufferSource buffer, int light) {
-        throw new AssertionError();
-    }
-
-
-    public static void renderQuadsSplitByShade(PoseStack.Pose pose, Function<Direction, List<BakedQuad>> quadsBySide,
-                                               MultiBufferSource buffer, RenderType entityType, RenderType blockType, int light) {
-        List<BakedQuad> unshadedQuads = new ArrayList<>();
-        VertexConsumer shaded = buffer.getBuffer(entityType);
-        for (Direction dir : DIRECTIONS_AND_NULL) {
-            for (BakedQuad quad : quadsBySide.apply(dir)) {
-                if (quad.isShade()) {
-                    shaded.putBulkData(pose, quad, 1, 1, 1, 1, light, OverlayTexture.NO_OVERLAY);
-                } else unshadedQuads.add(quad);
-            }
-        }
-
-        if (!unshadedQuads.isEmpty()) {
-            VertexConsumer unshaded = buffer.getBuffer(blockType);
-            for (BakedQuad quad : unshadedQuads) {
-                unshaded.putBulkData(pose, quad, 1, 1, 1, 1, light, OverlayTexture.NO_OVERLAY);
-            }
-        }
-    }
-
-    private static final Direction[] DIRECTIONS_AND_NULL = {Direction.DOWN, Direction.UP, Direction.NORTH,
-            Direction.SOUTH, Direction.WEST, Direction.EAST, null};
 }

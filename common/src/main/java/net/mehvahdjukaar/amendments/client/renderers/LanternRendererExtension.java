@@ -96,7 +96,7 @@ public class LanternRendererExtension implements IThirdPersonAnimationProvider, 
             poseStack.mulPose(RotHlpr.Z180);
             poseStack.translate(0, -3 / 16f, 0);
 
-            renderLanternModel(entity, stack, poseStack, bufferSource, light, left);
+            renderLanternModel(entity, stack, poseStack, bufferSource, light);
 
             poseStack.popPose();
         }
@@ -154,7 +154,7 @@ public class LanternRendererExtension implements IThirdPersonAnimationProvider, 
         poseStack.scale(lanternScale, lanternScale, lanternScale);
 
         poseStack.translate(0.5, 0.5, 0.5);
-        renderLanternModel(player, itemStack, poseStack, buffer, light, left);
+        renderLanternModel(player, itemStack, poseStack, buffer, light);
 
         poseStack.popPose();
 
@@ -195,7 +195,7 @@ public class LanternRendererExtension implements IThirdPersonAnimationProvider, 
     }
 
     private static void renderLanternModel(LivingEntity entity, ItemStack itemStack, PoseStack poseStack,
-                                           MultiBufferSource buffer, int light, boolean left) {
+                                           MultiBufferSource buffer, int light) {
         BlockState state = ((BlockItem) itemStack.getItem()).getBlock().defaultBlockState();
         if (CompatHandler.THIN_AIR) {
             var newState = ThinAirCompat.maybeSetAirQuality(state, entity.getEyePosition(), entity.level());
@@ -204,7 +204,7 @@ public class LanternRendererExtension implements IThirdPersonAnimationProvider, 
             }
         }
         if (state.hasProperty(LanternBlock.HANGING)) state = state.setValue(LanternBlock.HANGING, false);
-        HeldItemRenderUtils.renderBlockModelAsItem(itemStack, state, poseStack, buffer, light, left);
+        HeldItemRenderUtils.renderBlockModel(state, poseStack, buffer, light);
     }
 
 

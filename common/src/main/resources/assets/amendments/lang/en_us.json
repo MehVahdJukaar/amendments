@@ -271,8 +271,6 @@
   "amendments.configuration.hanging_sign.swing_physics": "Swing Physics",
   "amendments.configuration.lantern.fast_lanterns": "Fast Lanterns",
   "amendments.configuration.lantern.fast_lanterns.description": "Makes wall lantern use a simple block model instead of the animated tile entity renderer. This will make them render much faster but will also remove the animationNote that this option only affect lanterns close by as the one far away render as fast by default",
-  "amendments.configuration.lantern.entity_shading": "Entity Shading",
-  "amendments.configuration.lantern.entity_shading.description": "Renders the swaying wall lantern through the item renderer so its shading comes from the model's normals instead of the block model's baked per-face shading. This makes the lantern shade correctly no matter which wall it faces, at the cost of losing block ambient occlusion. Only affects the animated (close-up) renderer",
   "amendments.configuration.lantern.swing_physics": "Swing Physics",
   "amendments.configuration.lantern.lantern_item_size": "Lantern Item Size",
   "amendments.configuration.lantern.lantern_item_size.description": "Size lanterns when held in hand",

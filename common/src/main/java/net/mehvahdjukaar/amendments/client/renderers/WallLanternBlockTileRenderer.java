@@ -1,30 +1,22 @@
 package net.mehvahdjukaar.amendments.client.renderers;
 
 import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
 import net.mehvahdjukaar.amendments.client.WallLanternModelsManager;
 import net.mehvahdjukaar.amendments.common.LanternRegistry;
 import net.mehvahdjukaar.amendments.common.block.WallLanternBlock;
 import net.mehvahdjukaar.amendments.common.tile.WallLanternBlockTile;
-import net.mehvahdjukaar.amendments.configs.ClientConfigs;
 import net.mehvahdjukaar.amendments.integration.CompatHandler;
 import net.mehvahdjukaar.amendments.integration.ShimmerCompat;
 import net.mehvahdjukaar.moonlight.api.client.util.RenderUtil;
 import net.mehvahdjukaar.moonlight.api.client.util.RotHlpr;
-import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.ItemBlockRenderTypes;
 import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.block.BlockRenderDispatcher;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
-import net.minecraft.client.renderer.entity.ItemRenderer;
 import net.minecraft.client.resources.model.BakedModel;
-import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
@@ -55,23 +47,20 @@ public class WallLanternBlockTileRenderer implements BlockEntityRenderer<WallLan
         poseStack.mulPose(Axis.ZP.rotationDegrees(angle));
         poseStack.translate(-0.5, -0.75 - tile.getAttachmentOffset(), -0.375);
 
-        boolean entityShading = ClientConfigs.LANTERN_ENTITY_SHADING.get();
         LanternRegistry.LanternType type = tile.getOwnBlock().type;
-        Level level = tile.getLevel();
-        BlockPos pos = tile.getBlockPos();
 
         if (CompatHandler.SHIMMER) {
             ShimmerCompat.renderWithBloom(poseStack, (p, b) ->
-                    renderModel(type, lanternState, facing, entityShading, p, b, combinedLightIn, combinedOverlayIn, level, pos));
+                    renderModel(type, lanternState, facing, p, b, combinedLightIn, combinedOverlayIn));
         } else {
-            renderModel(type, lanternState, facing, entityShading, poseStack, bufferIn, combinedLightIn, combinedOverlayIn, level, pos);
+            renderModel(type, lanternState, facing, poseStack, bufferIn, combinedLightIn, combinedOverlayIn);
         }
 
         poseStack.popPose();
     }
 
-    private void renderModel(LanternRegistry.LanternType type, BlockState lanternState, Direction facing, boolean entityShading,
-                             PoseStack poseStack, MultiBufferSource buffer, int light, int overlay, Level level, BlockPos pos) {
+    private void renderModel(LanternRegistry.LanternType type, BlockState lanternState, Direction facing,
+                             PoseStack poseStack, MultiBufferSource buffer, int light, int overlay) {
         if (lanternState.hasProperty(HorizontalDirectionalBlock.FACING)) {
             lanternState = lanternState.setValue(HorizontalDirectionalBlock.FACING, facing);
         }
@@ -82,15 +71,8 @@ public class WallLanternBlockTileRenderer implements BlockEntityRenderer<WallLan
         poseStack.translate(-0.5, -0.5, -0.5);
 
         BakedModel model = WallLanternModelsManager.getLanternModel(blockRenderer.getBlockModelShaper(), type, lanternState);
-        if (entityShading) {
-            //shades off the pose normals instead of the baked per face shade
-            ItemRenderer itemRenderer = Minecraft.getInstance().getItemRenderer();
-            RenderType renderType = ItemBlockRenderTypes.getRenderType(lanternState, true);
-            VertexConsumer vc = buffer.getBuffer(renderType);
-            itemRenderer.renderModelLists(model, ItemStack.EMPTY, light, overlay, poseStack, vc);
-        } else {
-            RenderUtil.renderBlock(model, 0, poseStack, buffer, lanternState, level, pos, blockRenderer);
-        }
+        //shades off the pose normals instead of the baked per face shade
+        RenderUtil.renderBlockDetached(model, lanternState, poseStack, buffer, light, overlay);
         poseStack.popPose();
     }
 
