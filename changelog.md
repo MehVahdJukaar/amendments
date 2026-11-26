@@ -1,4 +1,2 @@
-- added new threading water animation when standing on water surface and not swimming
-- improved pet teleport feature
-- fixed a rendering bug with holding torch animation & added more mod compat there
-- fixed an issue with item pickup code
+- improved hotbar slot configs
+- fixed a rendering issue of held torch on neo
