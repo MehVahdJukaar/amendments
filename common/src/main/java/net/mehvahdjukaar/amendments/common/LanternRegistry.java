@@ -82,6 +82,9 @@ public class LanternRegistry extends BlockTypeRegistry<LanternRegistry.LanternTy
         if (namespace.equals("windswept") && path.equals("ice_lantern")) {
             return Optional.of(new LanternType(blockId, block));
         }
+        if (namespace.equals("ramadandelight") && path.endsWith("fanous")) {
+            return Optional.of(new LanternType(blockId, block));
+        }
 
         if (block instanceof LanternBlock && !block.defaultBlockState().hasBlockEntity()) {
             return Optional.of(new LanternType(blockId, block));
