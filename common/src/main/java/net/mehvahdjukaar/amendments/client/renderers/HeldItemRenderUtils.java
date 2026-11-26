@@ -3,9 +3,9 @@ package net.mehvahdjukaar.amendments.client.renderers;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
+import net.mehvahdjukaar.candlelight.api.PlatformImpl;
 import net.mehvahdjukaar.moonlight.api.client.util.VertexUtil;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.ItemBlockRenderTypes;
 import net.minecraft.client.renderer.ItemInHandRenderer;
 import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.MultiBufferSource;
@@ -31,6 +31,7 @@ import org.joml.Vector3f;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.function.Function;
 
 public class HeldItemRenderUtils {
 
@@ -150,18 +151,30 @@ public class HeldItemRenderUtils {
     //like chunk does so most accurate
     public static void renderBlockModel(BlockState state, PoseStack poseStack, MultiBufferSource buffer, int light) {
         BakedModel model = Minecraft.getInstance().getBlockRenderer().getBlockModel(state);
-        RandomSource random = RandomSource.create();
-        List<BakedQuad> unshadedQuads = new ArrayList<>();
 
         poseStack.pushPose();
         //var dispatcher = Minecraft.getInstance().getBlockRenderer();
         //dispatcher.renderSingleBlock(state, poseStack, buffer, light, OverlayTexture.NO_OVERLAY);
         poseStack.translate(-0.5F, -0.5f, -0.5f);
-        PoseStack.Pose pose = poseStack.last();
-        VertexConsumer shaded = buffer.getBuffer(ItemBlockRenderTypes.getRenderType(state, true));
+        renderModelQuads(model, state, poseStack.last(), buffer, light);
+        poseStack.popPose();
+    }
+
+
+    //neo model render_type never makes it into ItemBlockRenderTypes
+    @PlatformImpl
+    public static void renderModelQuads(BakedModel model, BlockState state, PoseStack.Pose pose,
+                                        MultiBufferSource buffer, int light) {
+        throw new AssertionError();
+    }
+
+
+    public static void renderQuadsSplitByShade(PoseStack.Pose pose, Function<Direction, List<BakedQuad>> quadsBySide,
+                                               MultiBufferSource buffer, RenderType entityType, RenderType blockType, int light) {
+        List<BakedQuad> unshadedQuads = new ArrayList<>();
+        VertexConsumer shaded = buffer.getBuffer(entityType);
         for (Direction dir : DIRECTIONS_AND_NULL) {
-            random.setSeed(42L);
-            for (BakedQuad quad : model.getQuads(state, dir, random)) {
+            for (BakedQuad quad : quadsBySide.apply(dir)) {
                 if (quad.isShade()) {
                     shaded.putBulkData(pose, quad, 1, 1, 1, 1, light, OverlayTexture.NO_OVERLAY);
                 } else unshadedQuads.add(quad);
@@ -169,12 +182,11 @@ public class HeldItemRenderUtils {
         }
 
         if (!unshadedQuads.isEmpty()) {
-            VertexConsumer unshaded = buffer.getBuffer(ItemBlockRenderTypes.getMovingBlockRenderType(state));
+            VertexConsumer unshaded = buffer.getBuffer(blockType);
             for (BakedQuad quad : unshadedQuads) {
                 unshaded.putBulkData(pose, quad, 1, 1, 1, 1, light, OverlayTexture.NO_OVERLAY);
             }
         }
-        poseStack.popPose();
     }
 
     private static final Direction[] DIRECTIONS_AND_NULL = {Direction.DOWN, Direction.UP, Direction.NORTH,
