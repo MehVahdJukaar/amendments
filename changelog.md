@@ -1,2 +1,3 @@
-- improved hotbar slot configs
-- fixed a rendering issue of held torch on neo
+- added smart pickup despawn: a feature that makes it so mobs that pickup items can despawn after 10m, dropping the item
+- has related tags for further customization
+- minor fixes
