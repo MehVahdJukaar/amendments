@@ -2,13 +2,11 @@ package net.mehvahdjukaar.amendments.common.tile;
 
 import net.mehvahdjukaar.amendments.common.block.HangingFlowerPotBlock;
 import net.mehvahdjukaar.amendments.reg.ModRegistry;
-import net.mehvahdjukaar.candlelight.api.VirtualOverride;
 import net.mehvahdjukaar.moonlight.api.block.MimicBlockTile;
 import net.mehvahdjukaar.moonlight.api.platform.ForgeHelper;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.phys.AABB;
 
 public class HangingFlowerPotBlockTile extends MimicBlockTile {
 
@@ -24,11 +22,6 @@ public class HangingFlowerPotBlockTile extends MimicBlockTile {
             this.level.setBlock(this.worldPosition, this.getBlockState().setValue(HangingFlowerPotBlock.LIGHT_LEVEL, newLight), 3);
         }
         return true;
-    }
-
-    @VirtualOverride("neoforge")
-    public AABB getRenderBoundingBox() {
-        return new AABB(this.worldPosition);
     }
 
 }

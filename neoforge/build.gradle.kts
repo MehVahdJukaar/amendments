@@ -20,8 +20,7 @@ dependencies {
 
     modCompileOnly("net.mehvahdjukaar:polytone-neoforge:${polytone_version}")
 
-    //temp
-    modCompileOnly("net.mehvahdjukaar:supplementaries-common:${supplementaries_version}")
+    modImplementation("net.mehvahdjukaar:supplementaries-neoforge:${supplementaries_version}") { exclude(group = "dev.ryanhcode.sable-companion") }
     compileOnly(files("/home/matteo/IdeaProjects/FarmersDelightRefabricated-26.1/build/classes/java/main"))
 
     modCompileOnly("maven.modrinth:flan:${flan_version}-neoforge")

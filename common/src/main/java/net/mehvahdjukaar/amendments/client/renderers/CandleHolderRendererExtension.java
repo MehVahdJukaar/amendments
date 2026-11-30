@@ -76,6 +76,8 @@ public class CandleHolderRendererExtension implements IThirdPersonAnimationProvi
 
         transform.apply(left, poseStack.last());
 
+        poseStack.translate(0.5f, 0.5f, 0.5f);
+
         HeldBlockModel.submit(state.isInWater ? offState : litState, poseStack, collector, light);
 
         if (!state.isInWater) {

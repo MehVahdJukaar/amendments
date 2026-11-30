@@ -21,7 +21,7 @@ dependencies {
 
     modCompileOnly("net.mehvahdjukaar:polytone-fabric:${polytone_version}")
 
-    modCompileOnly("net.mehvahdjukaar:supplementaries-common:${supplementaries_version}")
+    modImplementation("net.mehvahdjukaar:supplementaries-fabric:${supplementaries_version}") { exclude(group = "dev.ryanhcode.sable-companion") }
     compileOnly(files("/home/matteo/IdeaProjects/FarmersDelightRefabricated-26.1/build/classes/java/main"))
 
     //modCompileOnly("com.jozufozu.flywheel:flywheel-forge-${flywheel_version}")
