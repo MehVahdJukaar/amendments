@@ -13,6 +13,7 @@ import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.material.Fluid;
 import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -27,6 +28,12 @@ public abstract class LivingEntityMixin implements ITreadingWaterSwimmer {
     @Nullable
     private TreadingWaterAnimation amendments$surfaceSwimAnimation;
 
+    @Shadow
+    private int noJumpDelay;
+
+    @Shadow
+    protected abstract void jumpFromGround();
+
     @Inject(method = "hurt", at = @At("HEAD"), cancellable = true)
     private void amendments$noPassengerSuffocation(DamageSource source, float amount, CallbackInfoReturnable<Boolean> cir) {
         if (CommonConfigs.PASSENGER_NO_SUFFOCATION.get()
@@ -38,8 +45,13 @@ public abstract class LivingEntityMixin implements ITreadingWaterSwimmer {
 
     @Inject(method = "jumpInLiquid", at = @At("HEAD"), cancellable = true)
     private void amendments$needDepthToSwimUp(TagKey<Fluid> fluidTag, CallbackInfo ci) {
-        if (fluidTag == FluidTags.WATER && !SurfaceSwimming.canPushOffWater((LivingEntity) (Object) this)) {
+        LivingEntity self = (LivingEntity) (Object) this;
+        if (fluidTag == FluidTags.WATER && !SurfaceSwimming.canPushOffWater(self)) {
             ci.cancel();
+            if (self.onGround() && noJumpDelay == 0) {
+                jumpFromGround();
+                noJumpDelay = 10;
+            }
         }
     }
 
