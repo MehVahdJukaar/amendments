@@ -91,6 +91,8 @@ public class CommonConfigs {
 
     public static final Supplier<Boolean> PASSENGER_NO_SUFFOCATION;
     public static final Supplier<Boolean> PETS_FOLLOW_TELEPORTS;
+    public static final Supplier<Boolean> SMART_PICKUP_PERSISTENCE;
+    public static final Supplier<Integer> PICKUP_PERSISTENCE_TIME;
     public static final Supplier<Boolean> SURFACE_SWIMMING;
     public static final Supplier<Boolean> SURFACE_AUTO_FLOAT;
     public static final Supplier<Boolean> WATER_JUMP_NEEDS_DEPTH;
@@ -244,6 +246,15 @@ public class CommonConfigs {
 
         PETS_FOLLOW_TELEPORTS = builder.icon("minecraft:bone").comment("Following pets teleport with you instantly when you teleport or go through a portal. Enderpearls will also keep you on your mount")
                 .define("pets_follow_teleports", true);
+
+        builder.push("smart_pickup_persistence");
+        SMART_PICKUP_PERSISTENCE = builder.icon("minecraft:zombie_head")
+                .comment("Mobs that pick up items stay for a while instead of forever, then can despawn and drop what they picked up. Enchanted, damaged or renamed items keep them around for good. Tags amendments:persistent_on_pickup (entities) and amendments:keeps_mob_persistent (items) keep the vanilla behavior")
+                .mainFeature();
+        PICKUP_PERSISTENCE_TIME = builder.comment("Seconds a mob can't despawn for after picking something up. Only counts down while the mob is loaded")
+                .defineSlider("timer", 600, 0, 36000);
+        builder.pop();
+
 
         builder.push("treading_water_swim")
                 .icon("minecraft:water_bucket");
