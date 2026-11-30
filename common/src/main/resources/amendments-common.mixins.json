@@ -71,7 +71,8 @@
     "SignRendererAccessor",
     "SignRendererMixin",
     "SkullBlockRendererMixin",
-    "TradeOfferButtonMixin"
+    "TradeOfferButtonMixin",
+    "WorldOpenFlowsMixin"
   ],
   "plugin": "net.mehvahdjukaar.amendments.mixins.MixinPlugin",
   "injectors": {

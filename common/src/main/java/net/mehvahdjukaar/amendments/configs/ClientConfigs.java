@@ -55,6 +55,7 @@ public class ClientConfigs {
     public static final Supplier<Boolean> HOLDING_ANIMATION_FIXED;
     public static final Supplier<Boolean> CAMPFIRE_SMOKE;
     public static final Supplier<Boolean> TRADE_BUTTONS;
+    public static final Supplier<Boolean> NO_EXPERIMENTAL_WARNING;
     public static final Supplier<Boolean> SURFACE_SWIM_ANIMATION;
     public static final Supplier<Boolean> SURFACE_SWIM_LEG_SPLAY;
     public static final Supplier<Double> HOTBAR_SLOT_ANIMATION_SPEED;
@@ -247,6 +248,9 @@ public class ClientConfigs {
 
         TRADE_BUTTONS = builder.icon("minecraft:emerald").comment("Gives the villager trade buttons the same look loom and stonecutter buttons have")
                 .define("villager_trade_buttons", true);
+
+        NO_EXPERIMENTAL_WARNING = builder.icon("minecraft:command_block").comment("Shuts up the experimental settings warning screen")
+                .define("disable_experimental_warning", false);
 
         builder.push("treading_water_swim");
         SURFACE_SWIM_ANIMATION = builder.icon("minecraft:water_bucket")
