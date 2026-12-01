@@ -41,17 +41,21 @@ public class HeldItemRenderUtils {
             ResourceLocation.withDefaultNamespace("textures/particle/generic_6.png");
 
     public static ResourceLocation getFlameTexture(ResourceLocation itemId) {
+        ResourceLocation named = findNamedFlameTexture(itemId);
+        return named != null ? named : FLAME_TEXTURE;
+    }
+
+    public static ResourceLocation findNamedFlameTexture(ResourceLocation itemId) {
         for (String word : itemId.getPath().split("_")) {
             ResourceLocation texture = switch (word) {
                 case "soul" -> SOUL_FLAME_TEXTURE;
                 case "ender" -> ENDER_FLAME_TEXTURE;
                 case "cupric" -> CUPRIC_FLAME_TEXTURE;
-                case "redstone" -> REDSTONE_FLAME_TEXTURE;
                 default -> null;
             };
             if (texture != null) return texture;
         }
-        return FLAME_TEXTURE;
+        return null;
     }
 
     //null if the particle has no sprite set

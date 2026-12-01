@@ -9,6 +9,7 @@ import net.mehvahdjukaar.amendments.integration.SuppCompat;
 import net.mehvahdjukaar.amendments.mixins.TorchBlockAccessor;
 import net.minecraft.core.particles.SimpleParticleType;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.RedstoneTorchBlock;
 import net.minecraft.world.level.block.TorchBlock;
 import net.mehvahdjukaar.moonlight.api.util.Utils;
 import net.mehvahdjukaar.moonlight.api.item.IFirstPersonSpecialItemRenderer;
@@ -49,6 +50,7 @@ public class TorchRendererExtension implements IThirdPersonAnimationProvider, IT
     private final boolean burns;
     private final ResourceLocation flameTexture;
     private final SimpleParticleType flameParticle;
+    private final boolean isRedstone;
 
     public TorchRendererExtension(Item item) {
         Item modelItem = item == CompatObjects.SCONCE_LEVER.get() ? CompatObjects.SCONCE.get() : item;
@@ -62,8 +64,13 @@ public class TorchRendererExtension implements IThirdPersonAnimationProvider, IT
             this.offState = state;
         }
 
+        ResourceLocation id = Utils.getID(item);
         Block block = state.getBlock();
-        if (block instanceof TorchBlock) {
+        this.isRedstone = block instanceof RedstoneTorchBlock;
+        boolean hasNamedFlame = HeldItemRenderUtils.findNamedFlameTexture(id) != null;
+        if (hasNamedFlame) {
+            this.flameParticle = null;
+        } else if (block instanceof TorchBlock) {
             this.flameParticle = ((TorchBlockAccessor) block).amendments$getFlameParticle();
         } else if (CompatHandler.SUPPLEMENTARIES) {
             this.flameParticle = SuppCompat.getSconceParticle(block);
@@ -71,7 +78,7 @@ public class TorchRendererExtension implements IThirdPersonAnimationProvider, IT
             this.flameParticle = null;
         }
 
-        this.flameTexture = HeldItemRenderUtils.getFlameTexture(Utils.getID(item));
+        this.flameTexture = HeldItemRenderUtils.getFlameTexture(id);
     }
 
     @Override
@@ -134,7 +141,7 @@ public class TorchRendererExtension implements IThirdPersonAnimationProvider, IT
     }
 
     protected boolean hasFlame(LivingEntity entity) {
-        return burns && ClientConfigs.TORCH_HOLDING_FLAME.get() && !entity.isInWater();
+        return burns && !isRedstone && ClientConfigs.TORCH_HOLDING_FLAME.get() && !entity.isInWater();
     }
 
     protected void renderFlame(LivingEntity entity, PoseStack poseStack, MultiBufferSource buffer,
