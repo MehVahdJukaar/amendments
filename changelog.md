@@ -1,3 +1,2 @@
-- added smart pickup despawn: a feature that makes it so mobs that pickup items can despawn after 10m, dropping the item
-- has related tags for further customization
-- minor fixes
+- made held torch detect the torch particle own texture for use in their fake particle renderer
+- added a config that disables experimental settings warning screen
