@@ -13,6 +13,8 @@ import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
+import net.minecraft.core.particles.ParticleType;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.HumanoidArm;
@@ -50,6 +52,13 @@ public class HeldItemRenderUtils {
             if (texture != null) return texture;
         }
         return FLAME_TEXTURE;
+    }
+
+    //null if the particle has no sprite set
+    public static ResourceLocation getParticleSpriteId(ParticleType<?> particle) {
+        var set = Minecraft.getInstance().particleEngine.spriteSets.get(BuiltInRegistries.PARTICLE_TYPE.getKey(particle));
+        if (set == null) return null;
+        return set.get(0, 1).contents().name();
     }
 
     public static Quaternionf getCameraBillboardRotation() {

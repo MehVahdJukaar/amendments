@@ -250,7 +250,7 @@ public class ClientConfigs {
                 .define("villager_trade_buttons", true);
 
         NO_EXPERIMENTAL_WARNING = builder.icon("minecraft:command_block").comment("Shuts up the experimental settings warning screen")
-                .define("disable_experimental_warning", false);
+                .define("disable_experimental_warning", true);
 
         builder.push("treading_water_swim");
         SURFACE_SWIM_ANIMATION = builder.icon("minecraft:water_bucket")

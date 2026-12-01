@@ -249,9 +249,9 @@ public class CommonConfigs {
 
         builder.push("smart_pickup_persistence");
         SMART_PICKUP_PERSISTENCE = builder.icon("minecraft:zombie_head")
-                .comment("Mobs that pick up items stay for a while instead of forever, then can despawn and drop what they picked up. Enchanted, damaged or renamed items keep them around for good. Tags amendments:persistent_on_pickup (entities) and amendments:keeps_mob_persistent (items) keep the vanilla behavior")
+                .comment("Mobs that pick up items stay for a while instead of forever. Tags amendments:persistent_on_pickup (entities) and amendments:keeps_mob_persistent (items) keep the vanilla behavior")
                 .mainFeature();
-        PICKUP_PERSISTENCE_TIME = builder.comment("Seconds a mob can't despawn for after picking something up. Only counts down while the mob is loaded")
+        PICKUP_PERSISTENCE_TIME = builder.comment("Seconds a loaded mob can't despawn for after picking something up")
                 .defineSlider("timer", 600, 0, 36000);
         builder.pop();
 
