@@ -5,9 +5,8 @@ import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
-import net.mehvahdjukaar.amendments.client.HotbarSelectionAnimation;
+import net.mehvahdjukaar.amendments.client.HotbarAnimations;
 import net.mehvahdjukaar.amendments.configs.ClientConfigs;
-import net.mehvahdjukaar.amendments.configs.SelectionLayer;
 import net.mehvahdjukaar.amendments.integration.CompatHandler;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.gui.Gui;
@@ -42,46 +41,68 @@ public abstract class GuiMixin {
             return;
         }
         int selected = player.getInventory().selected;
-        float animatedSlot = HotbarSelectionAnimation.getHotbarSlotAnimation(selected, speed, deltaTracker.getRealtimeDeltaTicks());
+        float animatedSlot = HotbarAnimations.getHotbarSlotAnimation(selected, speed, deltaTracker.getRealtimeDeltaTicks());
 
         boolean behindItems = switch (ClientConfigs.HOTBAR_SLOT_LAYER.get()) {
-            case AUTO -> HotbarSelectionAnimation.isSelectionOnBackground();
+            case AUTO -> HotbarAnimations.isSelectionOnBackground();
             case FOREGROUND -> false;
             case BACKGROUND -> true;
         };
         if (behindItems) {
-            amendments$drawSlid(graphics, sprite, x, y, width, height, original, selected, animatedSlot, 0);
+            amendments$drawSlid(graphics, sprite, x, y, width, height, selected, animatedSlot, 0);
         } else {
             float frontZ = CompatHandler.SHADOW_DROP ? 195 : 180;
-            this.amendments$selectionOverItems = () -> amendments$drawSlid(graphics, sprite, x, y, width, height, original, selected, animatedSlot, frontZ);
+            this.amendments$selectionOverItems = () -> amendments$drawSlid(graphics, sprite, x, y, width, height, selected, animatedSlot, frontZ);
         }
     }
 
     @Inject(method = "renderItemHotbar", at = @At("TAIL"))
     private void amendments$drawSelectionOverItems(GuiGraphics graphics, DeltaTracker deltaTracker, CallbackInfo ci) {
-        if (this.amendments$selectionOverItems == null) return;
-        RenderSystem.enableBlend();
-        this.amendments$selectionOverItems.run();
-        RenderSystem.disableBlend();
-        this.amendments$selectionOverItems = null;
+        if (this.amendments$selectionOverItems != null) {
+            RenderSystem.enableBlend();
+            this.amendments$selectionOverItems.run();
+            RenderSystem.disableBlend();
+            this.amendments$selectionOverItems = null;
+        }
+        HotbarAnimations.end(graphics);
+    }
+
+    @Inject(method = {"renderItemHotbar", "renderJumpMeter", "renderExperienceBar", "renderExperienceLevel",
+            "renderVehicleHealth", "renderOverlayMessage", "renderPlayerHealth", "renderSelectedItemName"},
+            at = @At("HEAD"))
+    private void amendments$whatsUp(CallbackInfo ci, @Local(argsOnly = true) GuiGraphics graphics) {
+        HotbarAnimations.start(graphics);
+    }
+
+    @Inject(method = {"renderJumpMeter", "renderExperienceBar", "renderExperienceLevel",
+            "renderVehicleHealth", "renderOverlayMessage", "renderPlayerHealth", "renderSelectedItemName"},
+            at = @At("RETURN"))
+    private void amendments$whatsDOwn(CallbackInfo ci, @Local(argsOnly = true) GuiGraphics graphics) {
+        HotbarAnimations.end(graphics);
+    }
+
+    @Inject(method = "render", at = @At("RETURN"))
+    private void amendments$onRenderEnd(GuiGraphics graphics, DeltaTracker deltaTracker, CallbackInfo ci) {
+        HotbarAnimations.resetDepth();
     }
 
     @Unique
     private static void amendments$drawSlid(GuiGraphics graphics, ResourceLocation sprite, int x, int y, int width, int height,
-                                            Operation<Void> original, int selected, float animatedSlot, float z) {
+                                            int selected, float animatedSlot, float z) {
         float offset = (animatedSlot - selected) * 20;
-        boolean wrappingOverEdge = animatedSlot > 8;
         int barLeft = x - selected * 20;
-        if (wrappingOverEdge) graphics.enableScissor(barLeft, y, barLeft + 184, y + height);
         PoseStack pose = graphics.pose();
         pose.pushPose();
         pose.translate(offset, 0, z);
-        original.call(graphics, sprite, x, y, width, height);
-        if (wrappingOverEdge) {
+        if (animatedSlot > 8) {
+            int inside = Math.round(barLeft + 184 - (x + offset));
+            graphics.blitSprite(sprite, width, height, 0, 0, x, y, inside, height);
+            int cut = Math.round(barLeft - (x + offset - 180));
             pose.translate(-180, 0, 0);
-            original.call(graphics, sprite, x, y, width, height);
+            graphics.blitSprite(sprite, width, height, cut, 0, x + cut, y, width - cut, height);
+        } else {
+            graphics.blitSprite(sprite, x, y, width, height);
         }
         pose.popPose();
-        if (wrappingOverEdge) graphics.disableScissor();
     }
 }

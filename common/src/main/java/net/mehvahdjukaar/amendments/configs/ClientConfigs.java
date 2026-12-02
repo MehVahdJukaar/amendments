@@ -58,6 +58,7 @@ public class ClientConfigs {
     public static final Supplier<Boolean> NO_EXPERIMENTAL_WARNING;
     public static final Supplier<Boolean> SURFACE_SWIM_ANIMATION;
     public static final Supplier<Boolean> SURFACE_SWIM_LEG_SPLAY;
+    public static final Supplier<Boolean> RAISE_HOTBAR;
     public static final Supplier<Double> HOTBAR_SLOT_ANIMATION_SPEED;
     public static final Supplier<Boolean> HOTBAR_SLOT_ANIMATION_WRAP;
     public static final Supplier<SelectionLayer> HOTBAR_SLOT_LAYER;
@@ -260,7 +261,10 @@ public class ClientConfigs {
                 .define("leg_splay", false);
         builder.pop();
 
-        builder.push("hotbar_slot_animation");
+        builder.pop();
+
+        builder.icon("minecraft:iron_sword").push("hotbar");
+        builder.push("slot_animation");
         HOTBAR_SLOT_ANIMATION_SPEED = builder.comment("Makes the selected hotbar slot slide to its new position. Higher is faster, 0 for vanilla behavior")
                 .defineSlider("speed", 2.5d, 0, 5);
         HOTBAR_SLOT_ANIMATION_WRAP = builder.comment("If the hotbar slot animation wraps around the edges")
@@ -268,6 +272,8 @@ public class ClientConfigs {
         HOTBAR_SLOT_LAYER = builder.comment("Draws the sliding selection in front of or behind the items. AUTO puts it behind when the selection texture has a background")
                 .define("layer", SelectionLayer.AUTO);
         builder.pop();
+        RAISE_HOTBAR = builder.comment("Raises the hotbar by 4 pixels")
+                .define("raise_bar", false);
         builder.pop();
 
         builder.onChange(ClientConfigs::onChange);

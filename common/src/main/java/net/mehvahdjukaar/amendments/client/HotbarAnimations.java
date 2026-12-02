@@ -2,13 +2,37 @@ package net.mehvahdjukaar.amendments.client;
 
 import com.mojang.blaze3d.platform.NativeImage;
 import net.mehvahdjukaar.amendments.configs.ClientConfigs;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.resources.ResourceManager;
 
-public class HotbarSelectionAnimation {
+public class HotbarAnimations {
 
     private static boolean selectionOnBackground = false;
     private static float hotbarSlotAnimation = -1;
+
+
+    private static final int RAISE = 4;
+    //super hacky global state. TODO: figure out a better way
+    private static int depth;
+
+    public static void start(GuiGraphics graphics) {
+        if (!ClientConfigs.RAISE_HOTBAR.get()) return;
+        if (depth++ == 0) {
+            graphics.pose().pushPose();
+            graphics.pose().translate(0, -RAISE, 0);
+        }
+    }
+
+    public static void end(GuiGraphics graphics) {
+        if (!ClientConfigs.RAISE_HOTBAR.get()) return;
+        if (--depth == 0) graphics.pose().popPose();
+    }
+
+    //safety net
+    public static void resetDepth() {
+        depth = 0;
+    }
 
     public static boolean isSelectionOnBackground() {
         return selectionOnBackground;

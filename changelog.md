@@ -1,2 +1,1 @@
-- made held torch detect the torch particle own texture for use in their fake particle renderer
-- added a config that disables experimental settings warning screen
+- improved hotbar features compatibility & added new configs

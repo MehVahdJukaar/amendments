@@ -2,7 +2,7 @@ package net.mehvahdjukaar.amendments;
 
 import com.google.common.base.Suppliers;
 import net.mehvahdjukaar.amendments.client.ClientResourceGenerator;
-import net.mehvahdjukaar.amendments.client.HotbarSelectionAnimation;
+import net.mehvahdjukaar.amendments.client.HotbarAnimations;
 import net.mehvahdjukaar.amendments.client.ItemHoldingAnimationsManager;
 import net.mehvahdjukaar.amendments.client.WallLanternModelsManager;
 import net.mehvahdjukaar.amendments.client.colors.*;
@@ -141,7 +141,7 @@ public class AmendmentsClient {
     public static void init() {
         WAS_INIT = true;
         RegHelper.registerDynamicResourceProvider(new ClientResourceGenerator());
-        ClientHelper.addClientReloadListener(() -> (ResourceManagerReloadListener) HotbarSelectionAnimation::checkSelectionLayer,
+        ClientHelper.addClientReloadListener(() -> (ResourceManagerReloadListener) HotbarAnimations::checkSelectionLayer,
                 Amendments.res("hotbar_selection"));
 
         ClientHelper.addClientSetup(AmendmentsClient::setup);
