@@ -12,10 +12,11 @@ public class HotbarAnimations {
     private static float hotbarSlotAnimation = -1;
 
 
-    private static final int RAISE = 4;
+    private static final int RAISE = 2;
     //super hacky global state. TODO: figure out a better way
     private static int depth;
 
+    //TODO: tbh might want to remove this, its not done in a way that will pickup other mods. only really here since the slot movement is invasive
     public static void start(GuiGraphics graphics) {
         if (!ClientConfigs.RAISE_HOTBAR.get()) return;
         if (depth++ == 0) {

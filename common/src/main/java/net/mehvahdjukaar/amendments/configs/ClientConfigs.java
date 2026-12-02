@@ -272,7 +272,7 @@ public class ClientConfigs {
         HOTBAR_SLOT_LAYER = builder.comment("Draws the sliding selection in front of or behind the items. AUTO puts it behind when the selection texture has a background")
                 .define("layer", SelectionLayer.AUTO);
         builder.pop();
-        RAISE_HOTBAR = builder.comment("Raises the hotbar by 4 pixels")
+        RAISE_HOTBAR = builder.comment("Raises the hotbar by 2 pixels. could have issues with mods that add hotbar stuff")
                 .define("raise_bar", false);
         builder.pop();
 
