@@ -18,7 +18,9 @@ import net.mehvahdjukaar.supplementaries.reg.ModEntities;
 import net.minecraft.client.resources.model.Material;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.mehvahdjukaar.amendments.mixins.CompatSconceBlockAccessor;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.core.particles.SimpleParticleType;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.Entity;
@@ -99,6 +101,11 @@ public class SuppCompat {
     public static boolean isSconce(Block block) {
         if (block instanceof SconceLeverBlock) return true;
         return block instanceof SconceBlock && !(block instanceof SconceWallBlock);
+    }
+
+    public static SimpleParticleType getSconceParticle(Block block) {
+        if (block instanceof SconceBlock) return ((CompatSconceBlockAccessor) block).amendments$getParticleData().get();
+        return null;
     }
 
     public static boolean isCandleHolder(Block block) {

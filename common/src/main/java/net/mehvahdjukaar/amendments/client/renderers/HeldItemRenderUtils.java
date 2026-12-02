@@ -3,34 +3,27 @@ package net.mehvahdjukaar.amendments.client.renderers;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
+import net.mehvahdjukaar.moonlight.api.client.util.RenderUtil;
 import net.mehvahdjukaar.moonlight.api.client.util.VertexUtil;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.ItemBlockRenderTypes;
 import net.minecraft.client.renderer.ItemInHandRenderer;
 import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
-import net.minecraft.client.renderer.block.model.BakedQuad;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
-import net.minecraft.client.resources.model.BakedModel;
-import net.minecraft.core.Direction;
+import net.minecraft.core.particles.ParticleType;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.util.RandomSource;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.HumanoidArm;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.item.ItemDisplayContext;
-import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 import org.joml.Matrix4f;
 import org.joml.Quaternionf;
 import org.joml.Vector3f;
-
-import java.util.ArrayList;
-import java.util.List;
 
 public class HeldItemRenderUtils {
 
@@ -48,17 +41,28 @@ public class HeldItemRenderUtils {
             ResourceLocation.withDefaultNamespace("textures/particle/generic_6.png");
 
     public static ResourceLocation getFlameTexture(ResourceLocation itemId) {
+        ResourceLocation named = findNamedFlameTexture(itemId);
+        return named != null ? named : FLAME_TEXTURE;
+    }
+
+    public static ResourceLocation findNamedFlameTexture(ResourceLocation itemId) {
         for (String word : itemId.getPath().split("_")) {
             ResourceLocation texture = switch (word) {
                 case "soul" -> SOUL_FLAME_TEXTURE;
                 case "ender" -> ENDER_FLAME_TEXTURE;
                 case "cupric" -> CUPRIC_FLAME_TEXTURE;
-                case "redstone" -> REDSTONE_FLAME_TEXTURE;
                 default -> null;
             };
             if (texture != null) return texture;
         }
-        return FLAME_TEXTURE;
+        return null;
+    }
+
+    //null if the particle has no sprite set
+    public static ResourceLocation getParticleSpriteId(ParticleType<?> particle) {
+        var set = Minecraft.getInstance().particleEngine.spriteSets.get(BuiltInRegistries.PARTICLE_TYPE.getKey(particle));
+        if (set == null) return null;
+        return set.get(0, 1).contents().name();
     }
 
     public static Quaternionf getCameraBillboardRotation() {
@@ -139,44 +143,13 @@ public class HeldItemRenderUtils {
         renderer.applyItemArmAttackTransform(poseStack, arm, attackAnim);
     }
 
-    public static void renderBlockModelAsItem(ItemStack stack, BlockState state, PoseStack poseStack,
-                                              MultiBufferSource buffer, int light, boolean left) {
-        Minecraft mc = Minecraft.getInstance();
-        BakedModel model = mc.getBlockRenderer().getBlockModel(state);
-        mc.getItemRenderer().render(stack, ItemDisplayContext.NONE, left, poseStack,
-                buffer, light, OverlayTexture.NO_OVERLAY, model);
-    }
-
     //like chunk does so most accurate
     public static void renderBlockModel(BlockState state, PoseStack poseStack, MultiBufferSource buffer, int light) {
-        BakedModel model = Minecraft.getInstance().getBlockRenderer().getBlockModel(state);
-        RandomSource random = RandomSource.create();
-        List<BakedQuad> unshadedQuads = new ArrayList<>();
-
         poseStack.pushPose();
         //var dispatcher = Minecraft.getInstance().getBlockRenderer();
         //dispatcher.renderSingleBlock(state, poseStack, buffer, light, OverlayTexture.NO_OVERLAY);
         poseStack.translate(-0.5F, -0.5f, -0.5f);
-        PoseStack.Pose pose = poseStack.last();
-        VertexConsumer shaded = buffer.getBuffer(ItemBlockRenderTypes.getRenderType(state, true));
-        for (Direction dir : DIRECTIONS_AND_NULL) {
-            random.setSeed(42L);
-            for (BakedQuad quad : model.getQuads(state, dir, random)) {
-                if (quad.isShade()) {
-                    shaded.putBulkData(pose, quad, 1, 1, 1, 1, light, OverlayTexture.NO_OVERLAY);
-                } else unshadedQuads.add(quad);
-            }
-        }
-
-        if (!unshadedQuads.isEmpty()) {
-            VertexConsumer unshaded = buffer.getBuffer(ItemBlockRenderTypes.getMovingBlockRenderType(state));
-            for (BakedQuad quad : unshadedQuads) {
-                unshaded.putBulkData(pose, quad, 1, 1, 1, 1, light, OverlayTexture.NO_OVERLAY);
-            }
-        }
+        RenderUtil.renderBlockDetached(state, poseStack, buffer, light, OverlayTexture.NO_OVERLAY);
         poseStack.popPose();
     }
-
-    private static final Direction[] DIRECTIONS_AND_NULL = {Direction.DOWN, Direction.UP, Direction.NORTH,
-            Direction.SOUTH, Direction.WEST, Direction.EAST, null};
 }

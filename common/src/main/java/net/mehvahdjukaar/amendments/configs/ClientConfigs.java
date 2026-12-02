@@ -40,7 +40,6 @@ public class ClientConfigs {
     public static final Supplier<GenMode> DYNAMIC_ASSETS_GEN_MODE;
 
     public static final Supplier<Boolean> FAST_LANTERNS;
-    public static final Supplier<Boolean> LANTERN_ENTITY_SHADING;
     public static final Supplier<Boolean> LANTERN_HOLDING;
     public static final Supplier<Boolean> LANTERN_HOLDING_UP;
     public static final Supplier<Double> LANTERN_HOLDING_SIZE;
@@ -56,6 +55,7 @@ public class ClientConfigs {
     public static final Supplier<Boolean> HOLDING_ANIMATION_FIXED;
     public static final Supplier<Boolean> CAMPFIRE_SMOKE;
     public static final Supplier<Boolean> TRADE_BUTTONS;
+    public static final Supplier<Boolean> NO_EXPERIMENTAL_WARNING;
     public static final Supplier<Boolean> SURFACE_SWIM_ANIMATION;
     public static final Supplier<Boolean> SURFACE_SWIM_LEG_SPLAY;
     public static final Supplier<Double> HOTBAR_SLOT_ANIMATION_SPEED;
@@ -199,9 +199,6 @@ public class ClientConfigs {
                         "Note that this option only affect lanterns close by as the one far away render as fast by default")
                 .define("fast_lanterns", false);
 
-        LANTERN_ENTITY_SHADING = builder.comment("Shades swinging wall lanterns like an item instead of like a block. Makes them look the same on every wall, but loses ambient occlusion")
-                .define("entity_shading", true);
-
         WALL_LANTERN_CONFIG = builder.defineObject("swing_physics",
                 PendulumAnimation.Config::new,
                 PendulumAnimation.Config.CODEC);
@@ -251,6 +248,9 @@ public class ClientConfigs {
 
         TRADE_BUTTONS = builder.icon("minecraft:emerald").comment("Gives the villager trade buttons the same look loom and stonecutter buttons have")
                 .define("villager_trade_buttons", true);
+
+        NO_EXPERIMENTAL_WARNING = builder.icon("minecraft:command_block").comment("Shuts up the experimental settings warning screen")
+                .define("disable_experimental_warning", true);
 
         builder.push("treading_water_swim");
         SURFACE_SWIM_ANIMATION = builder.icon("minecraft:water_bucket")

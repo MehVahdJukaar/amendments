@@ -271,8 +271,6 @@
   "amendments.configuration.hanging_sign.swing_physics": "晃动物理效果",
   "amendments.configuration.lantern.fast_lanterns": "灯笼快速渲染",
   "amendments.configuration.lantern.fast_lanterns.description": "渲染墙上的灯笼时不再使用有动画的方块实体，而是改为使用简单方块模型。可大幅加快渲染，但同时会移除动画。注意，此选项只会影响近处的灯笼，远处的在默认情况下均使用快速渲染",
-  "amendments.configuration.lantern.entity_shading": "实体着色",
-  "amendments.configuration.lantern.entity_shading.description": "通过物品渲染器为晃动中的墙上灯笼渲染光效，使用模型的法向参数而非方块模型按面烘焙的成果。无论灯笼面向哪一面墙都可保证光效正确，代价是失去环境光遮蔽效果。只会影响（近处的）有动画渲染器",
   "amendments.configuration.lantern.swing_physics": "晃动物理效果",
   "amendments.configuration.lantern.lantern_item_size": "手持灯笼物品尺寸",
   "amendments.configuration.lantern.lantern_item_size.description": "手持灯笼时物品的尺寸",

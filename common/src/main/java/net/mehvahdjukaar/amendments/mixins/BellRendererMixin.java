@@ -5,7 +5,6 @@ import net.mehvahdjukaar.amendments.AmendmentsClient;
 import net.mehvahdjukaar.amendments.common.IBellConnection;
 import net.mehvahdjukaar.amendments.configs.ClientConfigs;
 import net.mehvahdjukaar.moonlight.api.client.util.RenderUtil;
-import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.LevelRenderer;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.blockentity.BellRenderer;
@@ -30,9 +29,7 @@ public abstract class BellRendererMixin {
             };
             int light = LevelRenderer.getLightColor(tile.getLevel(), tile.getBlockPos().below());
             if (model != null) {
-                RenderUtil.renderModel(
-                        RenderUtil.getStandaloneModelLocation(model), matrixStackIn, bufferIn,
-                        Minecraft.getInstance().getBlockRenderer(),
+                RenderUtil.renderModelDetached(RenderUtil.getStandaloneModelLocation(model), matrixStackIn, bufferIn,
                         light, combinedOverlayIn, true);
             }
         }

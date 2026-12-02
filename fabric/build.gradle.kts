@@ -23,7 +23,7 @@ dependencies {
     modCompileOnly("net.mehvahdjukaar:polytone-fabric:${polytone_version}")
     //modCompileOnly("com.jozufozu.flywheel:flywheel-forge-${flywheel_version}")
     modCompileOnly("curse.maven:flan-404578:5290167")
-    modCompileOnly("curse.maven:farmers-delight-398521:8083481")
+    modCompileOnly("curse.maven:farmers-delight-398521:8765184")
     modCompileOnly("curse.maven:etched-491890:5998004")
     modCompileOnly("curse.maven:new-thin-air-878379:5068247")
     modCompileOnly("curse.maven:quark-243121:5093415")

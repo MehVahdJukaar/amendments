@@ -6,6 +6,7 @@
   "mixins": [
     "AbstractCauldronBlockMixin",
     "AbstractSkullBlockMixin",
+    "ArmorItemMixin",
     "BellMixin",
     "BellTileEntityMixin",
     "BlockEntityUpdateMixin",
@@ -18,6 +19,7 @@
     "CeilingHangingSignBlockMixin",
     "CompatEnvironmentalMudBallMixin",
     "CompatQuarkSelfCandleSkullMixin",
+    "CompatSconceBlockAccessor",
     "DragonFireballMixin",
     "EntityAccessor",
     "EntityMixin",
@@ -39,6 +41,7 @@
     "LecternBlockMixin",
     "LivingEntityMixin",
     "MobAccessor",
+    "MobMixin",
     "PlayerMixin",
     "PotionTooltipMixin",
     "ServerGamePacketListenerMixin",
@@ -50,6 +53,7 @@
     "SmallFireballMixin",
     "SnowballMixin",
     "ThrownEnderpearlMixin",
+    "TorchBlockAccessor",
     "VineMixin",
     "WallHangingSignBlockMixin",
     "WallBlockMixin",
@@ -69,7 +73,8 @@
     "SignRendererAccessor",
     "SignRendererMixin",
     "SkullBlockRendererMixin",
-    "TradeOfferButtonMixin"
+    "TradeOfferButtonMixin",
+    "WorldOpenFlowsMixin"
   ],
   "plugin": "net.mehvahdjukaar.amendments.mixins.MixinPlugin",
   "injectors": {

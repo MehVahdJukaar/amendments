@@ -3,7 +3,14 @@ package net.mehvahdjukaar.amendments.client.renderers;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import net.mehvahdjukaar.amendments.configs.ClientConfigs;
+import net.mehvahdjukaar.amendments.integration.CompatHandler;
 import net.mehvahdjukaar.amendments.integration.CompatObjects;
+import net.mehvahdjukaar.amendments.integration.SuppCompat;
+import net.mehvahdjukaar.amendments.mixins.TorchBlockAccessor;
+import net.minecraft.core.particles.SimpleParticleType;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.RedstoneTorchBlock;
+import net.minecraft.world.level.block.TorchBlock;
 import net.mehvahdjukaar.moonlight.api.util.Utils;
 import net.mehvahdjukaar.moonlight.api.item.IFirstPersonSpecialItemRenderer;
 import net.mehvahdjukaar.moonlight.api.item.IThirdPersonAnimationProvider;
@@ -42,6 +49,8 @@ public class TorchRendererExtension implements IThirdPersonAnimationProvider, IT
     private final BlockState offState;
     private final boolean burns;
     private final ResourceLocation flameTexture;
+    private final SimpleParticleType flameParticle;
+    private final boolean isRedstone;
 
     public TorchRendererExtension(Item item) {
         Item modelItem = item == CompatObjects.SCONCE_LEVER.get() ? CompatObjects.SCONCE.get() : item;
@@ -55,7 +64,21 @@ public class TorchRendererExtension implements IThirdPersonAnimationProvider, IT
             this.offState = state;
         }
 
-        this.flameTexture = HeldItemRenderUtils.getFlameTexture(Utils.getID(item));
+        ResourceLocation id = Utils.getID(item);
+        Block block = state.getBlock();
+        this.isRedstone = block instanceof RedstoneTorchBlock;
+        boolean hasNamedFlame = HeldItemRenderUtils.findNamedFlameTexture(id) != null;
+        if (hasNamedFlame) {
+            this.flameParticle = null;
+        } else if (block instanceof TorchBlock) {
+            this.flameParticle = ((TorchBlockAccessor) block).amendments$getFlameParticle();
+        } else if (CompatHandler.SUPPLEMENTARIES) {
+            this.flameParticle = SuppCompat.getSconceParticle(block);
+        } else {
+            this.flameParticle = null;
+        }
+
+        this.flameTexture = HeldItemRenderUtils.getFlameTexture(id);
     }
 
     @Override
@@ -118,11 +141,17 @@ public class TorchRendererExtension implements IThirdPersonAnimationProvider, IT
     }
 
     protected boolean hasFlame(LivingEntity entity) {
-        return burns && ClientConfigs.TORCH_HOLDING_FLAME.get() && !entity.isInWater();
+        return burns && !isRedstone && ClientConfigs.TORCH_HOLDING_FLAME.get() && !entity.isInWater();
     }
 
     protected void renderFlame(LivingEntity entity, PoseStack poseStack, MultiBufferSource buffer,
                                Quaternionf billboardRot) {
+        ResourceLocation spriteId = flameParticle == null ? null : HeldItemRenderUtils.getParticleSpriteId(flameParticle);
+        if (spriteId != null) {
+            HeldItemRenderUtils.renderParticleSpriteFlame(entity, poseStack, buffer, spriteId,
+                    TORCH_PARTICLE_OFFSET, 4 / 16f, billboardRot, 0);
+            return;
+        }
         HeldItemRenderUtils.renderFlame(entity, poseStack, buffer, flameTexture,
                 TORCH_PARTICLE_OFFSET, 4 / 16f, billboardRot);
     }

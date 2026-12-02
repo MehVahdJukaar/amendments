@@ -4,6 +4,7 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.DataResult;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.mehvahdjukaar.amendments.configs.ClientConfigs;
+import net.mehvahdjukaar.moonlight.api.util.WindHelper;
 import net.minecraft.core.BlockPos;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.ExtraCodecs;
@@ -71,6 +72,14 @@ public class PendulumAnimation extends SwingAnimation {
 
         float k = config.k;
 
+        float windAcc = 0;
+        if (WindHelper.hasWind()) {
+            Vec3 swingDir = new Vec3(this.getRotationAxis(state)).cross(new Vec3(0, 1, 0));
+            windAcc = (float) (WindHelper.getWind(level, pos.getCenter()).dot(swingDir) * 5 * config.collisionInertia);
+            //drag needs to stay on or gusts just keep pumping energy in
+            if (windAcc != 0) hasDrag = true;
+        }
+
         boolean hasAcc = lastImpulse != 0;
         if (hasAcc) hasDrag = true;
         if (hasDrag) energy = calculateEnergy(k, angularVel, angle);
@@ -85,7 +94,7 @@ public class PendulumAnimation extends SwingAnimation {
         }
         lastImpulse = 0;
 
-        float acc = -k * Mth.sin(angle);
+        float acc = -k * Mth.sin(angle) + windAcc * Mth.cos(angle);
 
         if (hasDrag && !hasAcc) {
             //note that since its proportional to speed this effectively limits the max angle

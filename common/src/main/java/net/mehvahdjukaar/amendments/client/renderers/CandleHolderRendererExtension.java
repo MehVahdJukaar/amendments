@@ -90,7 +90,7 @@ public class CandleHolderRendererExtension implements IThirdPersonAnimationProvi
 
             transform.apply(left, poseStack);
 
-            HeldItemRenderUtils.renderBlockModelAsItem(stack, getHeldState(entity), poseStack, bufferSource, light, left);
+            HeldItemRenderUtils.renderBlockModel(getHeldState(entity), poseStack, bufferSource, light);
 
             if (!entity.isInWater()) {
                 HeldItemRenderUtils.renderFlame(entity, poseStack, bufferSource, flameTexture, candleParticleOffset,
@@ -123,7 +123,7 @@ public class CandleHolderRendererExtension implements IThirdPersonAnimationProvi
 
         poseStack.scale(-scale, scale, -scale);
 
-        HeldItemRenderUtils.renderBlockModelAsItem(stack, getHeldState(player), poseStack, buffer, light, left);
+        HeldItemRenderUtils.renderBlockModel(getHeldState(player), poseStack, buffer, light);
 
         if (!player.isInWater()) {
             poseStack.translate((left ? -1 : 1) * 0.03, 0, -0.04f);

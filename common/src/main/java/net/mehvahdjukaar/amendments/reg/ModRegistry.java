@@ -1,6 +1,7 @@
 package net.mehvahdjukaar.amendments.reg;
 
 import com.google.common.base.Preconditions;
+import com.mojang.serialization.Codec;
 import it.unimi.dsi.fastutil.objects.Object2ObjectLinkedOpenHashMap;
 import net.mehvahdjukaar.amendments.Amendments;
 import net.mehvahdjukaar.amendments.common.CakeRegistry;
@@ -21,6 +22,7 @@ import net.mehvahdjukaar.moonlight.api.fluids.SoftFluid;
 import net.mehvahdjukaar.moonlight.api.fluids.SoftFluidRegistry;
 import net.mehvahdjukaar.moonlight.api.item.additional_placements.AdditionalItemPlacementsAPI;
 import net.mehvahdjukaar.moonlight.api.misc.HolderRef;
+import net.mehvahdjukaar.moonlight.api.misc.IAttachmentType;
 import net.mehvahdjukaar.moonlight.api.misc.RegSupplier;
 import net.mehvahdjukaar.moonlight.api.misc.Registrator;
 import net.mehvahdjukaar.moonlight.api.platform.PlatHelper;
@@ -37,6 +39,7 @@ import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.damagesource.DamageType;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.DyeColor;
@@ -308,6 +311,13 @@ public class ModRegistry {
     ));
 
     public static final Map<CakeRegistry.CakeType, DoubleCakeBlock> DOUBLE_CAKES = new LinkedHashMap<>();
+
+    public static final IAttachmentType<Integer, Mob> PICKUP_PERSISTENCE = RegHelper.registerDataAttachment(
+            res("pickup_persistence"),
+            () -> RegHelper.AttachmentBuilder.create(() -> 0)
+                    .persistent(Codec.INT).copyOnDeath(),
+            Mob.class
+    );
 
     private static void registerDoubleCakes(Registrator<Block> event) {
         for (CakeRegistry.CakeType type : CakeRegistry.INSTANCE) {

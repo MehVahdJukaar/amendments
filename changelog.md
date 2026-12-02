@@ -1,4 +1,2 @@
-- added new threading water animation when standing on water surface and not swimming
-- improved pet teleport feature
-- fixed a rendering bug with holding torch animation & added more mod compat there
-- fixed an issue with item pickup code
+- made held torch detect the torch particle own texture for use in their fake particle renderer
+- added a config that disables experimental settings warning screen

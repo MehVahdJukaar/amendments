@@ -3,6 +3,7 @@ package net.mehvahdjukaar.amendments.client.renderers;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.mehvahdjukaar.amendments.common.block.WallCandleSkullBlock;
 import net.mehvahdjukaar.amendments.common.tile.CandleSkullBlockTile;
+import net.mehvahdjukaar.moonlight.api.client.util.RenderUtil;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.world.level.block.CandleBlock;
@@ -36,7 +37,7 @@ public class CandleSkullBlockTileRenderer extends SkullWithWaxTileRenderer<Candl
             this.renderWax(poseStack, buffer, pCombinedLight, tile.getWaxTexture(), yaw);
 
             poseStack.translate(0, 0.5, 0);
-            blockRenderer.renderSingleBlock(candle, poseStack, buffer, pCombinedLight, pCombinedOverlay);
+            RenderUtil.renderBlockDetached(candle, poseStack, buffer, pCombinedLight, pCombinedOverlay);
         }
     }
 
