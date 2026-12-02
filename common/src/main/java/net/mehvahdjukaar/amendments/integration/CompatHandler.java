@@ -25,6 +25,7 @@ public class CompatHandler {
     public static final boolean ENVIRONMENTAL = PlatHelper.isModLoaded("environmental");
     public static final boolean POLYTONE = PlatHelper.isModLoaded("polytone");
     public static final boolean SHADOW_DROP = PlatHelper.isModLoaded("shadowdrop");
+    public static final boolean DYE_DEPOT = PlatHelper.isModLoaded("dye_depot");
 
     static {
         boolean fd = false;

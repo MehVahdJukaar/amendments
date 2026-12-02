@@ -8,6 +8,7 @@ import net.minecraft.core.particles.ParticleType;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import org.jetbrains.annotations.Nullable;
@@ -42,8 +43,13 @@ public class CompatObjects {
     public static final Supplier<ParticleType<?>> SMALL_SOUL_FLAME = make("buzzier_bees:small_soul_fire_flame", BuiltInRegistries.PARTICLE_TYPE);
     public static final Supplier<ParticleType<?>> SMALL_ENDER_FLAME = make("endergetic:small_ender_fire_flame", BuiltInRegistries.PARTICLE_TYPE);
     public static final Supplier<ParticleType<?>> SMALL_CUPRIC_FLAME = make("caverns_and_chasms:small_cupric_fire_flame", BuiltInRegistries.PARTICLE_TYPE);
+    public static final Supplier<ParticleType<?>> DYE_POOF = make("dye_depot:dye_poof", BuiltInRegistries.PARTICLE_TYPE);
     public static final Supplier<DataComponentType<?>> DISC_APPEARANCE = make("etched:disc_appearance", BuiltInRegistries.DATA_COMPONENT_TYPE);
 
+    @Nullable
+    public static Block getDyeBasket(DyeColor color) {
+        return BuiltInRegistries.BLOCK.getOptional(ResourceLocation.parse("dye_depot:" + color.getName() + "_dye_basket")).orElse(null);
+    }
 
     private static <T> Supplier<@Nullable T> make(String name, Registry<T> registry) {
         return Suppliers.memoize(() -> registry.getOptional(ResourceLocation.tryParse(name)).orElse(null));

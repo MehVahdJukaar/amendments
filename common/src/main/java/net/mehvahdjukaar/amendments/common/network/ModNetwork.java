@@ -15,6 +15,7 @@ public class ModNetwork {
         event.registerClientBound(ClientBoundEntityHitSwayingBlockMessage.TYPE);
         event.registerClientBound(ClientBoundPlaySplashParticlesMessage.TYPE);
         event.registerClientBound(ClientBoundFireballExplodePacket.TYPE);
+        event.registerClientBound(ClientBoundDyeParticlesMessage.TYPE);
     }
 
 }

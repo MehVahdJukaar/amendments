@@ -1,10 +1,12 @@
 package net.mehvahdjukaar.amendments.events.behaviors;
 
 import net.mehvahdjukaar.amendments.common.item.DyeBottleItem;
+import net.mehvahdjukaar.amendments.common.network.ClientBoundDyeParticlesMessage;
 import net.mehvahdjukaar.amendments.configs.CommonConfigs;
 import net.mehvahdjukaar.amendments.reg.ModRegistry;
 import net.mehvahdjukaar.moonlight.api.block.IRecolorable;
 import net.mehvahdjukaar.moonlight.api.platform.ForgeHelper;
+import net.mehvahdjukaar.moonlight.api.platform.network.NetworkHelper;
 import net.mehvahdjukaar.moonlight.api.set.BlocksColorAPI;
 import net.mehvahdjukaar.moonlight.api.util.Utils;
 import net.minecraft.advancements.CriteriaTriggers;
@@ -70,7 +72,8 @@ class DyeBehavior implements ItemUseOnBlock {
                 }
 
                 level.gameEvent(player, GameEvent.BLOCK_CHANGE, pos);
-
+                NetworkHelper.sendToAllClientPlayersInParticleRange(serverPlayer.serverLevel(), pos,
+                        new ClientBoundDyeParticlesMessage(pos, color));
 
                 CriteriaTriggers.ITEM_USED_ON_BLOCK.trigger(serverPlayer, pos, stack);
                 serverPlayer.awardStat(Stats.ITEM_USED.get(stack.getItem()));
