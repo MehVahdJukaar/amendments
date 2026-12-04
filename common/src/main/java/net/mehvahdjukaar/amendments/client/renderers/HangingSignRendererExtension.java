@@ -277,12 +277,11 @@ public class HangingSignRendererExtension {
 
         int color = properties.outline() ? properties.textColor() : properties.darkenedColor();
         int outline = properties.outline() ? properties.darkenedColor() : 0;
-        int midPoint = 4 * lineHeight / 2;
         for (int i = 0; i < lines.length; i++) {
             FormattedCharSequence line = lines[i];
             if (line == null) continue;
             float x = -font.width(line) / 2f;
-            collector.submitText(poseStack, x, i * lineHeight - midPoint, line, false,
+            collector.submitText(poseStack, x, i * lineHeight, line, false,
                     Font.DisplayMode.POLYGON_OFFSET, properties.light(), color, 0, outline);
         }
     }

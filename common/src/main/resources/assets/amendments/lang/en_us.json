@@ -322,5 +322,11 @@
   "amendments.configuration.treading_water_swim.water_jump_needs_depth.description": "Makes players able to only push themselves up in water when they deep enough in water up to their chest or next to a ledge",
   "amendments.configuration.treading_water_swim.enabled.description": "Players and humanoid mobs move their arms and legs like swimming when upright in water",
   "amendments.configuration.treading_water_swim.leg_splay": "Leg Splay",
-  "amendments.configuration.treading_water_swim.leg_splay.description": "Spread legs a bit sideways while swimming upright"
+  "amendments.configuration.treading_water_swim.leg_splay.description": "Spread legs a bit sideways while swimming upright",
+  "amendments.configuration.projectiles.extra_particles": "Extra Particles",
+  "amendments.configuration.projectiles.extra_particles.description": "Makes snowballs leave a trail of snowflakes and spawn more of them on hit",
+  "amendments.configuration.projectiles.slimeball_3d": "Slimeball 3d",
+  "amendments.configuration.projectiles.slimeball_3d.description": "Makes slimeballs render in 3D (supplementaries only)",
+  "amendments.configuration.disc_spin_pivot": "Disc Spin Pivot",
+  "amendments.configuration.jukebox.disc_spin_pivot": "Disc Spin Pivot"
 }

@@ -1,2 +1,1 @@
-- ported many recnet 1.21.1 changes to 26.1.2
-- improved hotbar slot configs
+fixed hanging sign text offset

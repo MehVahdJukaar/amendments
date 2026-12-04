@@ -20,7 +20,8 @@ dependencies {
 
     modCompileOnly("net.mehvahdjukaar:polytone-neoforge:${polytone_version}")
 
-    modImplementation("net.mehvahdjukaar:supplementaries-neoforge:${supplementaries_version}") { exclude(group = "dev.ryanhcode.sable-companion") }
+    modCompileOnly("net.mehvahdjukaar:supplementaries-neoforge:${supplementaries_version}") { exclude(group = "dev.ryanhcode.sable-companion") }
+    //mega hack
     compileOnly(files("/home/matteo/IdeaProjects/FarmersDelightRefabricated-26.1/build/classes/java/main"))
 
     modCompileOnly("maven.modrinth:flan:${flan_version}-neoforge")
