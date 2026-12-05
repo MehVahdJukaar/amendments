@@ -239,7 +239,7 @@ public class CommonConfigs {
         builder.icon("minecraft:bundle").push("misc");
 
         DYE_BLOCKS = builder.icon("minecraft:red_dye").comment("Allows dying blocks by right clicking them with dye")
-                .define("dye_blocks", false);
+                .define("dye_blocks", true);
 
         PASSENGER_NO_SUFFOCATION = builder.icon("minecraft:minecart").comment("Prevents entities from taking suffocation damage while riding another entity")
                 .define("passenger_no_suffocation", false);

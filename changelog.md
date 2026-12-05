@@ -1,1 +1,2 @@
-- improved hotbar features compatibility & added new configs
+- minor fixes
+- added particle for dye color coloring feature

@@ -216,6 +216,7 @@ public class AmendmentsClient {
     }
 
     private static void registerParticles(ClientHelper.ParticleEvent event) {
+        event.register(ModRegistry.DYE_POOF_PARTICLE.get(), DyePoofParticle.Provider::new);
         event.register(ModRegistry.BOILING_PARTICLE.get(), BoilingParticle.Provider::new);
         event.register(ModRegistry.SPLASH_PARTICLE.get(), ColoredSplashParticle.Provider::new);
         event.register(ModRegistry.FIREBALL_TRAIL_PARTICLE.get(), FireballTrailParticle.Provider::new);

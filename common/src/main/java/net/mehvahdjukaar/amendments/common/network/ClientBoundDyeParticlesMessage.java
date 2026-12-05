@@ -3,6 +3,7 @@ package net.mehvahdjukaar.amendments.common.network;
 import net.mehvahdjukaar.amendments.Amendments;
 import net.mehvahdjukaar.amendments.integration.CompatHandler;
 import net.mehvahdjukaar.amendments.integration.CompatObjects;
+import net.mehvahdjukaar.amendments.reg.ModRegistry;
 import net.mehvahdjukaar.moonlight.api.client.util.ParticleUtil;
 import net.mehvahdjukaar.moonlight.api.platform.network.Message;
 import net.minecraft.core.BlockPos;
@@ -10,7 +11,6 @@ import net.minecraft.core.particles.BlockParticleOption;
 import net.minecraft.core.particles.ColorParticleOption;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleType;
-import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.util.valueproviders.UniformInt;
@@ -44,7 +44,7 @@ public record ClientBoundDyeParticlesMessage(BlockPos pos, DyeColor color) imple
             }
         }
         if (particle == null) {
-            particle = ColorParticleOption.create(ParticleTypes.ENTITY_EFFECT, this.color.getTextureDiffuseColor());
+            particle = ColorParticleOption.create(ModRegistry.DYE_POOF_PARTICLE.get(), this.color.getTextureDiffuseColor());
         }
         ParticleUtil.spawnParticleOnBlockShape(context.getPlayer().level(), this.pos, particle, UniformInt.of(4, 6), 0.01f);
     }
