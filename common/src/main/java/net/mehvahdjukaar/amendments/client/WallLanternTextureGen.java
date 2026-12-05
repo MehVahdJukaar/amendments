@@ -19,6 +19,7 @@ public class WallLanternTextureGen {
     private static final ResourceLocation LIVING_MOUNT = Amendments.res("block/wall_lanterns/wall_lantern_living");
 
     private static final Map<ResourceLocation, ResourceLocation> HANDMADE_MOUNTS = Map.of(
+            ResourceLocation.fromNamespaceAndPath("supplementaries", "redstone_lantern"), IRON_MOUNT,
             ResourceLocation.fromNamespaceAndPath("suppsquared", "crimson_lantern"), GOLD_MOUNT,
             ResourceLocation.fromNamespaceAndPath("enderscape", "bulb_lantern"), IRON_MOUNT,
             ResourceLocation.fromNamespaceAndPath("bountifulfares", "feldspar_lantern"), IRON_MOUNT,
