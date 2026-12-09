@@ -99,7 +99,8 @@ public class ClientConfigs {
         TEXTURE_PACK_SUPPORT = builder.comment("Makes dynamically generated assets depend on texture packs too and not just vanilla files")
                 .affectsDynamicPacks()
                 .define("texture_pack_support", false);
-        DYNAMIC_ASSETS_GEN_MODE = builder.define("dynamic_assets_generation_mode", GenMode.CACHED);
+        DYNAMIC_ASSETS_GEN_MODE = builder.gameRestart()
+                .define("dynamic_assets_generation_mode", GenMode.CACHED);
 
         builder.pop();
 
@@ -110,20 +111,25 @@ public class ClientConfigs {
         BRIGHTEN_SIGN_TEXT_COLOR = builder.comment("A scalar multiplier that will be applied to sign text making it brighter, supposedly more legible")
                 .defineSlider("text_color_multiplier", 1.2d, 0, 5);
         SIGN_BLACKLIST = builder.comment("A list of sign blocks that will NOT be affected by the pixel consistent sign setting")
+                .gameRestart()
                 .defineBlockList("sign_blacklist", List.of());
         builder.pop();
 
         builder.icon("minecraft:snowball").push("projectiles");
 
         SNOWBALL_3D = builder.comment("Makes snowballs render in 3D")
+                .gameRestart()
                 .define("snowball_3d", false);
         EXTRA_PARTICLES = builder.comment("Makes snowballs leave a trail of snowflakes and spawn more of them on hit")
                 .define("extra_particles", true);
         SLIMEBALL_3D = CompatHandler.SUPPLEMENTARIES ? builder.comment("Makes slimeballs render in 3D (supplementaries only)")
+                .gameRestart()
                 .define("slimeball_3d", true) : () -> false;
         MUDBALL_3D = CompatHandler.ENVIRONMENTAL ? builder.comment("Makes Environmental mud balls render in 3D (environmental only)")
+                .gameRestart()
                 .define("mudball_3d", false) : () -> false;
         FIREBALL_3D = builder.comment("Makes ghast & blazes fireballs render in 3D")
+                .gameRestart()
                 .define("fireball_3d", true);
         GHAST_FIREBALL_TRAIL = builder.comment("Makes ghast & blazes fireballs leave a trail of particles when moving")
                 .define("ghast_fireball_trail", true);
@@ -206,6 +212,7 @@ public class ClientConfigs {
         LANTERN_HOLDING_SIZE = builder.comment("Size lanterns when held in hand")
                 .defineSlider("lantern_item_size", 10 / 16d, 0, 2);
         LANTERN_HOLDING = builder.comment("Gives a special animation to lanterns when held in hand")
+                .gameRestart()
                 .define("lantern_item_holding", true);
         LANTERN_HOLDING_UP = builder.comment("Makes lantern holding animation have the arm angled more upwards. Looks better if you have dynamic lights on")
                 .define("lantern_item_holding_up", false);
@@ -229,6 +236,7 @@ public class ClientConfigs {
         builder.icon("minecraft:bundle").push("misc");
 
         TORCH_HOLDING = builder.icon("minecraft:torch").comment("Gives a special animation to torches when held in hand")
+                .gameRestart()
                 .define("torch_item_holding", true);
         TORCH_HOLDING_SIZE = builder.comment("Size lanterns when held in hand")
                 .defineSlider("torch_item_size", 1d, 0, 2);
@@ -236,6 +244,7 @@ public class ClientConfigs {
                 .define("torch_item_flame", false);
 
         CANDLE_HOLDER_HOLDING = builder.icon("supplementaries:candle_holder").comment("Gives a special animation to supplementaries candle holders when held in hand")
+                .gameRestart()
                 .define("candle_holder_item_holding", true);
         CANDLE_HOLDING_SIZE = builder.comment("Size of candle holders when held in hand")
                 .defineSlider("candle_holder_item_size", 10 / 16d, 0, 2);

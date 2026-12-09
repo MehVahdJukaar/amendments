@@ -404,6 +404,7 @@ public class ClientResourceGenerator extends DynamicClientResourceProvider {
                 sink.addTextureIfNotPresent(manager, texturePath, () -> {
                     try (TextureImage vanillaTexture = TextureImage.open(manager,
                             RPUtils.findFirstItemTextureLocation(manager, e.getKey()))) {
+                        if (vanillaTexture.frameCount() > 1) return fallback.makeCopy();
 
                         Palette p = Palette.fromImage(vanillaTexture, mask);
                         amendJukeboxPalette(p);

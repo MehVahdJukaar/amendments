@@ -115,14 +115,17 @@ public class CommonConfigs {
         CHARGES_COOLDOWN = builder.comment("Cooldown for fire & dragon charges in ticks")
                 .defineSlider("thrown_cooldown", 10, 0, 1000);
         DRAGON_CHARGE = builder.comment("Adds dragons charge item")
+                .worldReload()
                 .feature("dragon_charge");
         FIRE_CHARGE_GRAVITY = builder.comment("Makes fire & dragon charges have gravity")
                 .define("gravity", true);
         DEFLECT_FIRE_CHARGES = builder.comment("Makes fire charges deflectable by punching")
                 .define("deflectable", false);
         THROWABLE_FIRE_CHARGES = builder.comment("Allows throwing fire & dragon charges")
+                .worldReload()
                 .define("fire_charges_throwable", true);
         FIRE_CHARGE_DISPENSER = builder.comment("Makes dispensers shoot fire charges (the ones with gravity added by the mod) instead of blaze charges. Technically a breaking changes as it could break existing contraptions while allowing for new ones")
+                .worldReload()
                 .define("fire_charges_dispenser_behavior", true);
         FIREBALL_EXPLOSION = builder.comment("Improves ghast & fire charges fireballs by giving them a unique explosion particles and set on fire on hit")
                 .define("improved_explosions", true);
@@ -147,6 +150,7 @@ public class CommonConfigs {
         CAULDRON_IN_WORLD_CRAFTING = builder.comment("Allows crafting items using cauldrons by throwing items in them")
                 .define("in_world_crafting", true);
         DYE_WATER = builder.comment("Allows dying cauldron water bedrock style and mixing them too")
+                .worldReload()
                 .define("dye_water", true);
         DYE_RECIPES_PER_LAYER = builder.comment("Max amount of items that 1 cauldron layer can recolor." +
                         "This is a multiplier on top of vanilla crafting recipe amount")
@@ -183,6 +187,7 @@ public class CommonConfigs {
 
         builder.icon("minecraft:cake").push("cake");
         DOUBLE_CAKES = builder.comment("Allows you to place a cake on top of another")
+                .affectsDynamicPacks()
                 .define("double_cake", true);
         DIRECTIONAL_CAKE = builder.comment("Allows eating a cake from every side")
                 .define("directional_cake", true);
@@ -199,11 +204,14 @@ public class CommonConfigs {
 
         builder.icon("minecraft:flower_pot").push("flower_pot");
         HANGING_POT = builder.comment("allows you to place hanging flower pots. Works with any modded pot too")
+                .gameRestart()
                 .feature("hanging_pot");
         builder.pop();
 
         builder.icon("minecraft:lantern").push("lantern");
         WALL_LANTERN = builder.comment("Allow wall lanterns placement")
+                .gameRestart()
+                .affectsDynamicPacks()
                 .feature("wall_lanterns");
 
         WALL_LANTERN_HIGH_PRIORITY = builder.comment("Gives high priority to wall lantern placement. Enable to override other wall lanterns placements, disable if it causes issues with other mods that use lower priority block click events")
@@ -223,6 +231,7 @@ public class CommonConfigs {
 
         builder.icon("minecraft:white_banner").push("banners");
         CEILING_BANNERS = builder.comment("Allow banners to be placed on ceilings")
+                .gameRestart()
                 .feature("ceiling_banners");
         builder.pop();
 
