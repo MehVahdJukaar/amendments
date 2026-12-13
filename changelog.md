@@ -1,2 +1,1 @@
-- minor fixes
-- added particle for dye color coloring feature
+- more minor fixes

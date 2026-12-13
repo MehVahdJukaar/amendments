@@ -7,6 +7,9 @@ import net.mehvahdjukaar.amendments.integration.SuppCompat;
 import net.minecraft.client.renderer.blockentity.SignRenderer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.TickTask;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
@@ -63,11 +66,22 @@ public abstract class BellMixin extends Block {
             at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/Level;playSound(Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/core/BlockPos;Lnet/minecraft/sounds/SoundEvent;Lnet/minecraft/sounds/SoundSource;FF)V"))
     public void amendments$updateObservers(Entity entity, Level level, BlockPos pos, Direction direction,
                                            CallbackInfoReturnable<Boolean> cir, @Local BlockEntity blockEntity) {
-        BlockState state = blockEntity.getBlockState();
-        if (!state.getValue(BellBlock.POWERED)) {
-            level.setBlockAndUpdate(pos, state.setValue(BellBlock.POWERED, true));
-            level.setBlockAndUpdate(pos, state.setValue(BellBlock.POWERED, false));
-        }
+        if (blockEntity.getBlockState().getValue(BellBlock.POWERED)) return;
+        amendments$sableHack((ServerLevel) level, pos.immutable());
+    }
+
+    //HACK: sable rings bells from inside its physics step and changing blocks there freezes the server. they should fix it
+    //https://github.com/ryanhcode/sable/issues/1543
+    @Unique
+    private void amendments$sableHack(ServerLevel level, BlockPos pos) {
+        MinecraftServer server = level.getServer();
+        server.tell(new TickTask(server.getTickCount(), () -> {
+            BlockState state = level.getBlockState(pos);
+            if (state.is(this) && !state.getValue(BellBlock.POWERED)) {
+                level.setBlockAndUpdate(pos, state.setValue(BellBlock.POWERED, true));
+                level.setBlockAndUpdate(pos, state.setValue(BellBlock.POWERED, false));
+            }
+        }));
     }
 
     @Override
