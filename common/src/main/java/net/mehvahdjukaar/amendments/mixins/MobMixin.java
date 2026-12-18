@@ -4,7 +4,9 @@ import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import net.mehvahdjukaar.amendments.common.SmartPickupDespawning;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.Mob;
+import net.minecraft.world.item.ItemStack;
 import org.objectweb.asm.Opcodes;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -23,6 +25,12 @@ public abstract class MobMixin {
         } else {
             SmartPickupDespawning.startPickupTimer(mob);
         }
+    }
+
+
+    @Inject(method = "setItemSlotAndDropWhenKilled", at = @At("TAIL"))
+    private void amendments$markPickedUpSlot(EquipmentSlot slot, ItemStack stack, CallbackInfo ci) {
+        SmartPickupDespawning.markPickedUp((Mob) (Object) this, slot);
     }
 
     @Inject(method = "checkDespawn", at = @At("HEAD"))

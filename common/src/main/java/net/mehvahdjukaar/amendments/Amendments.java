@@ -78,7 +78,7 @@ public class Amendments {
         // configurable models for wall lanterns and skulls
         // todo: finish porting
 
-        // register 1 wall lantern per type
+        //TODO: copper wll lantern oxidisable
         // make bell connections
 //healing particles
         //snow golems healing in snow

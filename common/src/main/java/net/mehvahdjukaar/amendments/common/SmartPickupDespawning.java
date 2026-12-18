@@ -30,6 +30,24 @@ public class SmartPickupDespawning {
         }
     }
 
+    public static void markPickedUp(Mob mob, EquipmentSlot slot) {
+        ModRegistry.PICKED_UP_SLOTS.set(mob, getPickedUpSlots(mob) | slotBit(slot));
+    }
+
+    public static void dropPickedUpGear(Mob mob) {
+        if (!CommonConfigs.SMART_PICKUP_PERSISTENCE.get()) return;
+
+        for (EquipmentSlot slot : EquipmentSlot.values()) {
+            ItemStack stack = mob.getItemBySlot(slot);
+            if (stack.isEmpty() || !wasPickedUpItem(mob, slot)) continue;
+            if (!EnchantmentHelper.has(stack, EnchantmentEffectComponents.PREVENT_EQUIPMENT_DROP)) {
+                mob.spawnAtLocation(stack);
+            }
+            mob.setItemSlot(slot, ItemStack.EMPTY);
+        }
+    }
+
+
     public static boolean shouldStay(Mob mob) {
         if (!CommonConfigs.SMART_PICKUP_PERSISTENCE.get()) return false;
 
@@ -47,21 +65,25 @@ public class SmartPickupDespawning {
         return false;
     }
 
-    public static void dropPickedUpGear(Mob mob) {
-        if (!CommonConfigs.SMART_PICKUP_PERSISTENCE.get()) return;
 
-        for (EquipmentSlot slot : EquipmentSlot.values()) {
-            ItemStack stack = mob.getItemBySlot(slot);
-            if (stack.isEmpty() || !wasPickedUpItem(mob, slot)) continue;
-            if (!EnchantmentHelper.has(stack, EnchantmentEffectComponents.PREVENT_EQUIPMENT_DROP)) {
-                mob.spawnAtLocation(stack);
-            }
-            mob.setItemSlot(slot, ItemStack.EMPTY);
+    private static boolean isMarkedPickedUp(Mob mob, EquipmentSlot slot) {
+        return (getPickedUpSlots(mob) & slotBit(slot)) != 0;
+    }
+
+    private static int slotBit(EquipmentSlot slot) {
+        return 1 << slot.ordinal();
+    }
+
+    private static int getPickedUpSlots(Mob mob) {
+        Integer slots = ModRegistry.PICKED_UP_SLOTS.getOrNull(mob);
+        if (slots == null) {
+            return 0;
+        } else {
+            return slots;
         }
     }
 
-    //same check vanilla uses for guaranteed drops. Possibly incorrect...
     private static boolean wasPickedUpItem(Mob mob, EquipmentSlot slot) {
-        return ((MobAccessor) mob).amendments$getEquipmentDropChance(slot) > 1;
+        return isMarkedPickedUp(mob, slot) && ((MobAccessor) mob).amendments$getEquipmentDropChance(slot) > 1;
     }
 }

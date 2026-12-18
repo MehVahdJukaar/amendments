@@ -6,6 +6,7 @@
   "mixins": [
     "AbstractCauldronBlockMixin",
     "AbstractSkullBlockMixin",
+    "FixAnimalPickupMixin",
     "ArmorItemMixin",
     "BellMixin",
     "BellTileEntityMixin",
@@ -42,8 +43,10 @@
     "LivingEntityMixin",
     "MobAccessor",
     "MobMixin",
+    "PiglinMixin",
     "PlayerMixin",
     "PotionTooltipMixin",
+    "RaiderMixin",
     "ServerGamePacketListenerMixin",
     "ServerPlayerMixin",
     "SignBlockEntityMixin",

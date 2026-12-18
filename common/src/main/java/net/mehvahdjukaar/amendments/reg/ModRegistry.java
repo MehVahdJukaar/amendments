@@ -324,6 +324,14 @@ public class ModRegistry {
             Mob.class
     );
 
+
+    public static final IAttachmentType<Integer, Mob> PICKED_UP_SLOTS = RegHelper.registerDataAttachment(
+            res("picked_up_slots"),
+            () -> RegHelper.AttachmentBuilder.create(() -> 0)
+                    .persistent(Codec.INT).copyOnDeath(),
+            Mob.class
+    );
+
     private static void registerDoubleCakes(Registrator<Block> event) {
         for (CakeRegistry.CakeType type : CakeRegistry.INSTANCE) {
 
