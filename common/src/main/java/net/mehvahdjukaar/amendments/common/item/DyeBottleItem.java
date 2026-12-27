@@ -3,6 +3,7 @@ package net.mehvahdjukaar.amendments.common.item;
 import com.google.common.collect.HashBiMap;
 import net.mehvahdjukaar.amendments.reg.ModRegistry;
 import net.mehvahdjukaar.moonlight.api.fluids.SoftFluidStack;
+import net.mehvahdjukaar.moonlight.api.util.Utils;
 import net.mehvahdjukaar.moonlight.api.util.math.colors.LABColor;
 import net.mehvahdjukaar.moonlight.api.util.math.colors.RGBColor;
 import net.minecraft.ChatFormatting;
@@ -18,6 +19,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.component.DyedItemColor;
 import net.minecraft.world.level.Level;
@@ -116,7 +118,9 @@ public class DyeBottleItem extends Item {
                 sheep.level().playSound(player, sheep, SoundEvents.DYE_USE, SoundSource.PLAYERS, 1.0F, 1.0F);
                 if (!player.level().isClientSide) {
                     sheep.setColor(dye);
-                    stack.shrink(1);
+                    if (!player.isCreative()) {
+                        Utils.swapItem(player, usedHand, stack, Items.GLASS_BOTTLE.getDefaultInstance());
+                    }
                 }
                 return InteractionResult.sidedSuccess(player.level().isClientSide);
             }
