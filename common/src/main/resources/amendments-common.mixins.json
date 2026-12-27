@@ -39,7 +39,6 @@
     "LavaCauldronMixin",
     "LecternBlockEntityMixin",
     "LecternBlockEntityUpdateMixin",
-    "LecternBlockMixin",
     "LivingEntityMixin",
     "MobAccessor",
     "MobMixin",

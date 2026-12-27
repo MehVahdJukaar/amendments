@@ -42,7 +42,7 @@ public class QuillButton extends AbstractWidget {
     @Override
     public void onClick(double mouseX, double mouseY) {
         int length = QuillType.values().length;
-        int inc = Screen.hasShiftDown() ? 1 : -1;
+        int inc = Screen.hasShiftDown() ? -1 : 1;
         type =  (type + inc + length) % length;
         this.refreshTooltip();
     }

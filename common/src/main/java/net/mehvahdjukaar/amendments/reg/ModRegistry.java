@@ -112,8 +112,8 @@ public class ModRegistry {
     public static final RegSupplier<RecipeSerializer<DyeBottleRecipe>> DYE_BOTTLE_RECIPE = RegHelper.registerSpecialRecipe(
             res("dye_bottle"), DyeBottleRecipe::new);
 
-    public static final Supplier<MenuType<LecternEditMenu>> LECTERN_EDIT_MENU = RegHelper.registerMenuType(
-            res("lectern_edit"), LecternEditMenu::of
+    public static final Supplier<MenuType<LecternEditMenu>> LECTERN_EDIT_MENU = RegHelper.registerSimpleMenuType(
+            res("lectern_edit"), LecternEditMenu::new
     );
 
 

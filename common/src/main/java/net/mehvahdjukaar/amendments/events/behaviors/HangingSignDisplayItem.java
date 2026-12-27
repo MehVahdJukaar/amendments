@@ -81,13 +81,13 @@ public class HangingSignDisplayItem implements BlockUse {
             } else {
                 ext.setBackItem(stack.copyWithCount(1));
             }
+            player.awardStat(Stats.ITEM_USED.get(stack.getItem()));
             stack.consume(1, player);
 
             //hack so we can set dye
             setMessagesAndUpdate(be, front, "item");
 
             level.gameEvent(GameEvent.BLOCK_CHANGE, pos, GameEvent.Context.of(player, state));
-            player.awardStat(Stats.ITEM_USED.get(stack.getItem()));
 
             return InteractionResult.CONSUME;
         } else if (hasItem && stack.isEmpty()) {

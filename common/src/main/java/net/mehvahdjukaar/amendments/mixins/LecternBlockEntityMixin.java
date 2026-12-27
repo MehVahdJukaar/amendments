@@ -58,7 +58,7 @@ public abstract class LecternBlockEntityMixin extends BlockEntity implements Con
 
     @Inject(method = "createMenu", at = @At("HEAD"), cancellable = true)
     public void createEditMenu(int i, Inventory inventory, Player player, CallbackInfoReturnable<AbstractContainerMenu> cir) {
-        if (this.getBook().getItem() instanceof WritableBookItem && CommonConfigs.LECTERN_STUFF.get()) {
+        if (this.getBook().getItem() instanceof WritableBookItem && CommonConfigs.LECTERN_STUFF.get() && !player.isSpectator()) {
             cir.setReturnValue(new LecternEditMenu(i, (LecternBlockEntity) (Object) this, this.dataAccess));
         }
     }

@@ -70,8 +70,8 @@ public class LecternBookEditScreen extends BookEditScreen implements MenuAccess<
             this.eraseEmptyTrailingPages();
             this.updateLocalCopy();
 
-            NetworkHelper.sendToServer(new ServerBoundSyncLecternBookMessage(menu.getPos(),
-                    this.pages, publish ? Optional.of(this.title.trim()) : Optional.empty(),
+            NetworkHelper.sendToServer(new ServerBoundSyncLecternBookMessage(this.pages,
+                    publish ? Optional.of(this.title.trim()) : Optional.empty(),
                     takeBook));
         }
     }

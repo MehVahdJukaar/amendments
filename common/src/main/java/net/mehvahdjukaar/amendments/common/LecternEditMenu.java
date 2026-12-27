@@ -1,31 +1,28 @@
 package net.mehvahdjukaar.amendments.common;
 
 import net.mehvahdjukaar.amendments.reg.ModRegistry;
-import net.mehvahdjukaar.moonlight.api.misc.TileOrEntityTarget;
 import net.minecraft.core.BlockPos;
-import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.world.Container;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.ContainerData;
 import net.minecraft.world.inventory.LecternMenu;
 import net.minecraft.world.inventory.MenuType;
-import net.minecraft.world.inventory.SimpleContainerData;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.block.LecternBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
-import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.entity.LecternBlockEntity;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
 
 public class LecternEditMenu extends LecternMenu {
 
+    //null in client
+    @Nullable
     private final BlockPos pos;
 
-    public static LecternEditMenu of(int id, Inventory playerInventory, FriendlyByteBuf packetBuffer) {
-        var tile = TileOrEntityTarget.read(packetBuffer);
-        return new LecternEditMenu(id, tile.getBlockEntityOrThrow(playerInventory.player.level(),
-                BlockEntityType.LECTERN), new SimpleContainerData(1));
+    public LecternEditMenu(int id, Inventory playerInventory) {
+        super(id);
+        this.pos = null;
     }
 
     public LecternEditMenu(int i, LecternBlockEntity container, ContainerData containerData) {
@@ -38,6 +35,7 @@ public class LecternEditMenu extends LecternMenu {
         return ModRegistry.LECTERN_EDIT_MENU.get();
     }
 
+    @Nullable
     public BlockPos getPos() {
         return this.pos;
     }

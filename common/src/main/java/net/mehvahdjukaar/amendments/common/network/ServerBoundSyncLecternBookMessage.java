@@ -41,18 +41,15 @@ public class ServerBoundSyncLecternBookMessage implements Message {
 
     private final List<String> pages;
     private final Optional<String> title;
-    private final BlockPos pos;
     private final boolean takeBook;
 
-    public ServerBoundSyncLecternBookMessage(BlockPos pos, List<String> list, Optional<String> optional, boolean takeBook) {
-        this.pos = pos;
+    public ServerBoundSyncLecternBookMessage(List<String> list, Optional<String> optional, boolean takeBook) {
         this.pages = ImmutableList.copyOf(list);
         this.title = optional;
         this.takeBook = takeBook;
     }
 
     public ServerBoundSyncLecternBookMessage(FriendlyByteBuf buffer) {
-        this.pos = buffer.readBlockPos();
         this.pages = buffer.readCollection(FriendlyByteBuf.limitValue(Lists::newArrayListWithCapacity, 200),
                 b -> b.readUtf(8192));
         this.title = buffer.readOptional(b -> b.readUtf(128));
@@ -61,7 +58,6 @@ public class ServerBoundSyncLecternBookMessage implements Message {
 
     @Override
     public void write(RegistryFriendlyByteBuf buffer) {
-        buffer.writeBlockPos(this.pos);
         buffer.writeCollection(this.pages, (friendlyByteBuf, string) -> {
             friendlyByteBuf.writeUtf(string, 8192);
         });
@@ -75,8 +71,9 @@ public class ServerBoundSyncLecternBookMessage implements Message {
     public void handle(Context context) {
 
         ServerPlayer player = (ServerPlayer) context.getPlayer();
+        if (!(player.containerMenu instanceof LecternEditMenu menu) || !menu.stillValid(player)) return;
         Level level = player.level();
-        if (level.getBlockEntity(pos) instanceof LecternBlockEntity be) {
+        if (level.getBlockEntity(menu.getPos()) instanceof LecternBlockEntity be) {
             ItemStack book = be.getBook();
             if (book.getItem() instanceof WritableBookItem) {
                 List<String> list = Lists.newArrayList();
@@ -134,7 +131,7 @@ public class ServerBoundSyncLecternBookMessage implements Message {
 
         be.setBook(signedBook);
         be.setChanged();
-        player.level().sendBlockUpdated(pos, be.getBlockState(), be.getBlockState(), 3);
+        player.level().sendBlockUpdated(be.getBlockPos(), be.getBlockState(), be.getBlockState(), 3);
 
         //needs to happen here otherwise the book is taken before the packet is sent
         if (takeBook) {
