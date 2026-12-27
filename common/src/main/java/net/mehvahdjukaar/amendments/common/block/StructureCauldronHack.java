@@ -74,7 +74,7 @@ public class StructureCauldronHack extends Block implements EntityBlock {
     }
 
     private static final Supplier<List<Potion>> HARMFUL_POTS = Suppliers.memoize(() ->
-            BuiltInRegistries.POTION.stream().filter(p -> p.getEffects().stream().noneMatch(e -> e.getEffect()
+            BuiltInRegistries.POTION.stream().filter(p -> !p.getEffects().isEmpty() && p.getEffects().stream().noneMatch(e -> e.getEffect()
                     .value().isBeneficial())).toList());
 
     private static class Tile extends BlockEntity {

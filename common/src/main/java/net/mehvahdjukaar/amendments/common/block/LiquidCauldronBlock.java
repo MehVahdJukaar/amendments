@@ -4,6 +4,7 @@ import com.google.common.collect.Lists;
 import com.mojang.serialization.MapCodec;
 import net.mehvahdjukaar.amendments.common.tile.LiquidCauldronBlockTile;
 import net.mehvahdjukaar.amendments.configs.CommonConfigs;
+import net.mehvahdjukaar.amendments.events.behaviors.CauldronConversion;
 import net.mehvahdjukaar.amendments.integration.AlexCavesCompat;
 import net.mehvahdjukaar.amendments.integration.CompatHandler;
 import net.mehvahdjukaar.amendments.reg.ModBlockProperties;
@@ -34,6 +35,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.alchemy.PotionContents;
+import net.minecraft.world.item.alchemy.Potions;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.Block;
@@ -98,8 +100,18 @@ public class LiquidCauldronBlock extends ModCauldronBlock {
                 amount = SoftFluid.BUCKET_COUNT;
             }
             var sf = SoftFluidStack.fromFluid(fluid, amount, DataComponentPatch.EMPTY, level.registryAccess());
-            if (!sf.isEmpty() && te.getSoftFluidTank().addFluid(sf, false) != 0) {
-                te.setChanged();
+            SoftFluidTank tank = te.getSoftFluidTank();
+            if (fluid == Fluids.WATER && tank.getFluid().is(MLBuiltinSoftFluids.POTION)) {
+                //copy keeps the bottle type, tank wont mix without it
+                sf = tank.getFluid().copyWithCount(amount);
+                sf.set(DataComponents.POTION_CONTENTS, new PotionContents(Potions.WATER));
+            }
+            if (!sf.isEmpty() && tank.addFluid(sf, false) != 0) {
+                boolean dilutedToWater = tank.getFluid().is(MLBuiltinSoftFluids.POTION) && getAllPotionEffects(tank.getFluid()).isEmpty();
+                if (dilutedToWater) {
+                    CauldronConversion.setCorrectCauldronStateAndTile(state, level, pos,
+                            SoftFluidStack.of(MLBuiltinSoftFluids.WATER.getHolder(level), tank.getFluidCount()));
+                } else te.setChanged();
                 level.gameEvent(GameEvent.BLOCK_CHANGE, pos, GameEvent.Context.of(state));
                 if (fluid == Fluids.LAVA) {
                     level.levelEvent(1046, pos, 0);

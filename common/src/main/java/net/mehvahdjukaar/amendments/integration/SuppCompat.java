@@ -147,6 +147,7 @@ public class SuppCompat {
                     if (level.getBlockEntity(pos) instanceof LiquidCauldronBlockTile te) {
                         SoftFluidTank tank = te.getSoftFluidTank();
                         tank.setFluid(fluid.copyWithCount(minAmount));
+                        te.setChanged();
                         return minAmount;
                     }
                 }

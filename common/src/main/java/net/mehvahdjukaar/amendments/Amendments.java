@@ -6,6 +6,7 @@ import net.mehvahdjukaar.amendments.configs.ClientConfigs;
 import net.mehvahdjukaar.amendments.configs.CommonConfigs;
 import net.mehvahdjukaar.amendments.events.behaviors.CauldronConversion;
 import net.mehvahdjukaar.amendments.events.behaviors.InteractEvents;
+import net.mehvahdjukaar.amendments.events.dispenser.VanillaBucketDispenserBehavior;
 import net.mehvahdjukaar.amendments.integration.CompatHandler;
 import net.mehvahdjukaar.amendments.integration.SuppCompat;
 import net.mehvahdjukaar.amendments.reg.ModRegistry;
@@ -143,9 +144,12 @@ public class Amendments {
 
 
     private static void registerDispenserBehaviors(DispenserHelper.Event event) {
-        for (SoftFluid f : SoftFluidRegistry.get(event.getRegistryAccess())) {
-            registerFluidBehavior(f, event);
+        if (CommonConfigs.LIQUID_CAULDRON.get()) {
+            for (SoftFluid f : SoftFluidRegistry.get(event.getRegistryAccess())) {
+                registerFluidBehavior(f, event);
+            }
         }
+        event.register(new VanillaBucketDispenserBehavior(Items.BUCKET));
 
         //todo: also do for cauldron with bucket and dispensers and such
         if (CommonConfigs.FIRE_CHARGE_DISPENSER.get() && CommonConfigs.THROWABLE_FIRE_CHARGES.get()) {

@@ -25,7 +25,7 @@ public abstract class CampfireBlockEntityMixin extends BlockEntity {
     private static float amendments$preventSmokeInCauldron(float original, @Local(argsOnly = true) Level level, @Local(argsOnly = true) BlockPos pos) {
         BlockState aboveState = level.getBlockState(pos.above());
         if (aboveState.getBlock() instanceof AbstractCauldronBlock || (aboveState.isSolid() && ClientConfigs.CAMPFIRE_SMOKE.get())) {
-            return 0;
+            return 1;
         }
         return original;
     }

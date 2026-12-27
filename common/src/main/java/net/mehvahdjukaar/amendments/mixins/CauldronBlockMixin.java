@@ -29,13 +29,14 @@ public abstract class CauldronBlockMixin {
     }
 
 
-    @Inject(method = "receiveStalactiteDrip", at = @At("HEAD"))
+    @Inject(method = "receiveStalactiteDrip", at = @At("HEAD"), cancellable = true)
     protected void amendments$TweakLava(BlockState state, Level level, BlockPos pos, Fluid fluid, CallbackInfo ci) {
         if (CommonConfigs.LAVA_LAYERS.get() && fluid == Fluids.LAVA && state.getBlock() == Blocks.CAULDRON) {
             //if it failed converting to water or lava
             LiquidCauldronBlock block = ModRegistry.LIQUID_CAULDRON.get();
             level.setBlockAndUpdate(pos, block.defaultBlockState());
             block.receiveStalactiteDrip(block.defaultBlockState(), level, pos, fluid);
+            ci.cancel();
         }
     }
 }

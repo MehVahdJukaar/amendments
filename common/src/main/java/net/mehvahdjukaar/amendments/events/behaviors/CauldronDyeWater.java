@@ -43,6 +43,7 @@ public class CauldronDyeWater implements BlockUse {
                 if (level.getBlockEntity(pos) instanceof LiquidCauldronBlockTile te) {
                     level.gameEvent(player, GameEvent.BLOCK_CHANGE, pos);
                     te.getSoftFluidTank().setFluid(DyeBottleItem.createFluidStack(dye.getDyeColor(), l, level));
+                    te.setChanged();
                 }
 
                 DyeCauldronBlock.playDyeSoundAndConsume(state, pos, level, player, stack);

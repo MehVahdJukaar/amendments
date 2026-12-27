@@ -107,7 +107,7 @@ public class CauldronRecipe implements Recipe<CauldronCraftingContainer> {
 
         ItemStack craftedItem = outputItem.copy();
         var outputFluidStack = this.outputFluid.map(SoftFluidIngredient::createStack).orElseGet(() -> SoftFluidStack.empty(registries));
-        SoftFluidStack newTankFluid = outputFluidStack.isEmpty() ? tankFluid : outputFluidStack;
+        SoftFluidStack newTankFluid = outputFluidStack.isEmpty() ? tankFluid.copy() : outputFluidStack;
         newTankFluid.setCount(tankFluid.getCount() + fluidAmountDifference);
 
         return FluidAndItemCraftResult.of(craftedItem, newTankFluid);

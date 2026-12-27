@@ -9,12 +9,15 @@ import net.mehvahdjukaar.amendments.integration.CompatHandler;
 import net.mehvahdjukaar.amendments.reg.ModRegistry;
 import net.mehvahdjukaar.amendments.reg.ModTags;
 import net.mehvahdjukaar.moonlight.api.fluids.MLBuiltinSoftFluids;
+import net.mehvahdjukaar.moonlight.api.fluids.SoftFluid;
 import net.mehvahdjukaar.moonlight.api.fluids.SoftFluidStack;
 import net.mehvahdjukaar.moonlight.api.fluids.SoftFluidTank;
 import net.mehvahdjukaar.moonlight.api.util.DispenserHelper;
+import net.mehvahdjukaar.moonlight.api.util.Utils;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.dispenser.BlockSource;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.InteractionResultHolder;
@@ -67,6 +70,11 @@ public class CauldronConversion implements BlockUse {
                     return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
                 }
             }
+            var category = SoftFluidStack.fromItem(stack, level.registryAccess()).getSecond();
+            level.playSound(player, pos, category.getEmptySound(), SoundSource.BLOCKS, 1, 1);
+            level.gameEvent(player, GameEvent.BLOCK_CHANGE, pos);
+            Utils.swapItem(player, hand, stack, category.getEmptyContainer().getDefaultInstance());
+            return ItemInteractionResult.sidedSuccess(level.isClientSide);
         }
         return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
     }
@@ -99,9 +107,9 @@ public class CauldronConversion implements BlockUse {
                             Math.min(3, fluid.getCount()))
                     .setValue(LiquidCauldronBlock.BOILING,
                             CommonCauldronCode.shouldBoil(level.getBlockState(pos.below()), fluid, level, pos.below()));
-        } else if (fluid.is(MLBuiltinSoftFluids.POWDERED_SNOW) && fluid.getCount() == 4) {
+        } else if (fluid.is(MLBuiltinSoftFluids.POWDERED_SNOW) && fluid.getCount() >= 3) {
             return Blocks.POWDER_SNOW_CAULDRON.defaultBlockState();
-        } else if (fluid.is(MLBuiltinSoftFluids.LAVA) && fluid.getCount() == 4) {
+        } else if (fluid.is(MLBuiltinSoftFluids.LAVA) && fluid.getCount() == SoftFluid.BUCKET_COUNT) {
             return Blocks.LAVA_CAULDRON.defaultBlockState();
         }
         if (!fluid.is(ModTags.CAULDRON_BLACKLIST)) {
@@ -141,22 +149,30 @@ public class CauldronConversion implements BlockUse {
         protected InteractionResultHolder<ItemStack> customBehavior(BlockSource source, ItemStack stack) {
             //this.setSuccessful(false);
             ServerLevel level = source.level();
-            BlockState originalState = source.state();
-            BlockPos pos = source.pos().relative(originalState.getValue(DispenserBlock.FACING));
+            BlockPos pos = source.pos().relative(source.state().getValue(DispenserBlock.FACING));
+            BlockState originalState = level.getBlockState(pos);
             if (!originalState.is(Blocks.CAULDRON)) return InteractionResultHolder.pass(stack);
 
-            BlockState newState = getNewState(pos, level, stack);
+
+            BlockState newState = getNewState(pos, level, stack, false);
             if (newState != null) {
                 level.setBlockAndUpdate(pos, newState);
                 if (level.getBlockEntity(pos) instanceof LiquidCauldronBlockTile te) {
                     SoftFluidTank tank = te.getSoftFluidTank();
                     ItemStack returnStack = tank.interactWithItem(stack, level, pos, false);
                     if (returnStack != null) {
+                        te.setChanged();
                         level.gameEvent(null, GameEvent.BLOCK_CHANGE, pos);
                         return InteractionResultHolder.success(returnStack);
                     } else {
                         level.setBlockAndUpdate(pos, originalState);
                     }
+                } else {
+                    //vanilla cauldrons have no tile
+                    var category = SoftFluidStack.fromItem(stack, level.registryAccess()).getSecond();
+                    level.playSound(null, pos, category.getEmptySound(), SoundSource.BLOCKS, 1, 1);
+                    level.gameEvent(null, GameEvent.BLOCK_CHANGE, pos);
+                    return InteractionResultHolder.success(category.getEmptyContainer().getDefaultInstance());
                 }
             }
             return InteractionResultHolder.pass(stack);

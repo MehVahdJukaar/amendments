@@ -58,7 +58,9 @@ public class BoilingWaterCauldronBlock extends LayeredCauldronBlock {
     @Override
     public void entityInside(BlockState state, Level level, BlockPos pos, Entity entity) {
         super.entityInside(state, level, pos, entity);
-        CommonCauldronCode.entityInside(state, level, pos, entity, () -> this.getContentHeight(state));
+        if (isEntityInsideContent(state, pos, entity)) {
+            CommonCauldronCode.entityInside(state, level, pos, entity, () -> this.getContentHeight(state));
+        }
     }
 
     @Override

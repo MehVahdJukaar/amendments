@@ -4,6 +4,7 @@ import net.mehvahdjukaar.amendments.common.item.DyeBottleItem;
 import net.mehvahdjukaar.moonlight.api.fluids.SoftFluidStack;
 import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.util.Mth;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.item.alchemy.PotionContents;
@@ -37,8 +38,9 @@ public class LiquidMixer {
 
         float oldMult = oldCount / (float) newCount;
         float newMult = 1 - oldMult;
-        combineEffects(combinedEffects, existingEffects, oldMult);
-        combineEffects(combinedEffects, newEffects, newMult);
+        boolean isDiluting = existingEffects.isEmpty() || newEffects.isEmpty();
+        combineEffects(combinedEffects, existingEffects, oldMult, isDiluting);
+        combineEffects(combinedEffects, newEffects, newMult, isDiluting);
         //merge similar. assumes there are no triple effects. if we merge each time there shouldnt
 
         Map<Holder<MobEffect>, MobEffectInstance> mergedMap = combinedEffects.stream()
@@ -48,6 +50,13 @@ public class LiquidMixer {
                         LiquidMixer::mergeEffects));
 
         mergedMap.entrySet().removeIf(e -> e.getValue().getDuration() <= 0 || e.getValue().getAmplifier() < 0);
+
+        if (mergedMap.isEmpty() && isDiluting) {
+            if (existingEffects.isEmpty()) return null;
+            SoftFluidStack diluted = firstFluid.copy();
+            diluted.set(DataComponents.POTION_CONTENTS, newFluidContent);
+            return diluted;
+        }
 
         int customPotionColor = PotionContents.getColor(mergedMap.values());
         PotionContents mergedContents = new PotionContents(Optional.empty(),
@@ -66,13 +75,21 @@ public class LiquidMixer {
     }
 
     private static void combineEffects(List<MobEffectInstance> combinedEffects,
-                                       List<MobEffectInstance> current, float mult) {
+                                       List<MobEffectInstance> current, float mult, boolean isDiluting) {
         for (var e : current) {
             Holder<MobEffect> effect = e.getEffect();
 
             MobEffectInstance newInstance;
             if (effect.value().isInstantenous()) {
-                newInstance = new MobEffectInstance(effect, e.getDuration(), (int) (e.getAmplifier() * mult));
+                int amp = (int) (e.getAmplifier() * mult);
+                if (isDiluting) {
+                    //each level doubles the healing so half strengt is one level less
+                    amp = Mth.floor(e.getAmplifier() + Math.log(mult) / Math.log(2));
+                    if (amp < 0) {
+                        continue;
+                    }
+                }
+                newInstance = new MobEffectInstance(effect, e.getDuration(), amp);
             } else {
                 newInstance = new MobEffectInstance(effect, (int) (e.getDuration() * mult), e.getAmplifier());
             }

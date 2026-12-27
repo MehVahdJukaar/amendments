@@ -27,7 +27,8 @@ public abstract class SelfCauldronMixin extends BlockEntity implements SingleSlo
     @Override
     public long insert(FluidVariant resource, long maxAmount, TransactionContext transaction) {
         var tank = getSoftFluidTank();
-        SoftFluidStack stack = SoftFluidStackImpl.fromFabricFluid(resource, (int) (maxAmount / FluidConstants.BOTTLE), Utils.hackyGetRegistryAccess());
+        int i = (int) Math.min(tank.getCapacity(), maxAmount / FluidConstants.BOTTLE);
+        SoftFluidStack stack = SoftFluidStackImpl.fromFabricFluid(resource, i, Utils.hackyGetRegistryAccess());
         var res = tank.addFluid(stack, true);
         //actually inserts
         transaction.addCloseCallback((t, r) -> {
@@ -41,9 +42,10 @@ public abstract class SelfCauldronMixin extends BlockEntity implements SingleSlo
 
     @Override
     public long extract(FluidVariant resource, long maxAmount, TransactionContext transaction) {
+        if (!resource.equals(getResource())) return 0;
         var tank = getSoftFluidTank();
-        int i = (int) (maxAmount / FluidConstants.BOTTLE);
-        var drained = tank.removeFluid(i, false);
+        int i = (int) Math.min(tank.getFluidCount(), maxAmount / FluidConstants.BOTTLE);
+        var drained = tank.removeFluid(i, true);
         //actually drains
         transaction.addCloseCallback((t, r) -> {
             if (r.wasCommitted()){
