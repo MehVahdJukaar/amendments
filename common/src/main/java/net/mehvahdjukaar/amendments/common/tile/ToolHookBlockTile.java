@@ -8,6 +8,7 @@ import net.mehvahdjukaar.moonlight.api.block.DynamicRenderedItemDisplayTile;
 import net.mehvahdjukaar.moonlight.api.client.model.ExtraModelData;
 import net.mehvahdjukaar.moonlight.api.client.model.ModelDataKey;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.*;
 import net.minecraft.world.level.block.Blocks;
@@ -54,16 +55,16 @@ public class ToolHookBlockTile extends DynamicRenderedItemDisplayTile {
 
 
     @Override
-    public void updateTileOnInventoryChanged() {
-        super.updateTileOnInventoryChanged();
+    public void serverSideUpdateWhenChanged(HolderLookup.Provider registries) {
+        super.serverSideUpdateWhenChanged(registries);
         if (this.getDisplayedItem().isEmpty() && level != null) {
             this.level.setBlockAndUpdate(worldPosition, Blocks.TRIPWIRE_HOOK.withPropertiesOf(this.getBlockState()));
         }
     }
 
     @Override
-    public void updateClientVisualsOnLoad() {
-        super.updateClientVisualsOnLoad();
+    public void clientSideUpdateWhenChanged(HolderLookup.Provider registries) {
+        super.clientSideUpdateWhenChanged(registries);
         this.requestModelReload();
     }
 }

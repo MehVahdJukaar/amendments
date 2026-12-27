@@ -25,6 +25,7 @@ public class WallLanternServerResources extends DynamicServerResourceProvider {
 
     private static final String[] WEATHER_PREFIXES = {"", "exposed_", "weathered_", "oxidized_"};
     private static final String FABRIC_MARKER = "moonlight_parse_on_fabric";
+    private static final String DATA_MAP_NAMESPACE = "neoforge";
 
     public WallLanternServerResources() {
         super(Amendments.res("generated_server_pack"), PackGenerationStrategy.REGEN_ON_EVERY_RELOAD);
@@ -32,7 +33,7 @@ public class WallLanternServerResources extends DynamicServerResourceProvider {
 
     @Override
     protected Collection<String> gatherSupportedNamespaces() {
-        return List.of("minecraft");
+        return List.of("minecraft", DATA_MAP_NAMESPACE);
     }
 
     @Override
@@ -57,12 +58,16 @@ public class WallLanternServerResources extends DynamicServerResourceProvider {
                 if (waxed != null) putPair(waxables, wall, waxed, "waxed");
             }
             if (!oxidizables.keySet().isEmpty()) {
-                sink.addJson(Amendments.res("data_maps/block/oxidizables"), wrap(oxidizables), ResType.JSON);
+                sink.addJson(dataMap("oxidizables"), wrap(oxidizables), ResType.JSON);
             }
             if (!waxables.keySet().isEmpty()) {
-                sink.addJson(Amendments.res("data_maps/block/waxables"), wrap(waxables), ResType.JSON);
+                sink.addJson(dataMap("waxables"), wrap(waxables), ResType.JSON);
             }
         });
+    }
+
+    private static ResourceLocation dataMap(String name) {
+        return ResourceLocation.fromNamespaceAndPath(DATA_MAP_NAMESPACE, "data_maps/block/" + name);
     }
 
     private static void putPair(JsonObject values, WallLanternBlock from, WallLanternBlock to, String field) {

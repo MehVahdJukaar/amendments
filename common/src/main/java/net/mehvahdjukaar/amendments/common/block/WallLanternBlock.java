@@ -147,7 +147,7 @@ public class WallLanternBlock extends WaterBlock implements EntityBlock {
         super.updateShape(stateIn, facing, facingState, worldIn, currentPos, facingPos);
         return facing == stateIn.getValue(FACING).getOpposite() ? !stateIn.canSurvive(worldIn, currentPos)
                 ? Blocks.AIR.defaultBlockState()
-                : getConnectedState(stateIn, facingState, worldIn, facingPos, facing) : stateIn;
+                : getConnectedState(stateIn, facingState, worldIn, facingPos, stateIn.getValue(FACING)) : stateIn;
     }
 
     @Override
