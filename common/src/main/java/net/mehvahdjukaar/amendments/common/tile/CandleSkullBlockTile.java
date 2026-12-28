@@ -49,7 +49,7 @@ public class CandleSkullBlockTile extends EnhancedSkullBlockTile {
     @Override
     protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.loadAdditional(tag, registries);
-        BlockState c = null;
+        BlockState c = Blocks.AIR.defaultBlockState();
         if (tag.contains("Candle", 10)) {
             c = Utils.readBlockState(tag.getCompound("Candle"), level);
         }

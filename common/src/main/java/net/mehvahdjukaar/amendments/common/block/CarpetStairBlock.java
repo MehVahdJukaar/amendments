@@ -184,7 +184,7 @@ public class CarpetStairBlock extends ModStairBlock implements EntityBlock, IRec
             if (!mimicState.isAir()) {
                 var sound = mimicState.getSoundType();
                 level.playSound(null, pos, sound.getBreakSound(), SoundSource.BLOCKS,
-                        (sound.getVolume() + 1.0F) / 2.0F, soundType.getPitch() * 0.8F);
+                        (sound.getVolume() + 1.0F) / 2.0F, sound.getPitch() * 0.8F);
 
             }
         }
@@ -278,11 +278,11 @@ public class CarpetStairBlock extends ModStairBlock implements EntityBlock, IRec
     @Override
     public boolean tryRecolor(Level level, BlockPos blockPos, BlockState blockState, @Nullable DyeColor dyeColor) {
         if (level.getBlockEntity(blockPos) instanceof CarpetedBlockTile tile) {
-            var c = tile.getHeldBlock();
+            var c = tile.getCarpet();
             if (!c.isAir()) {
                 Block otherCarpet = BlocksColorAPI.changeColor(c.getBlock(), dyeColor);
                 if (otherCarpet != null && !c.is(otherCarpet)) {
-                    tile.setHeldBlock(otherCarpet.withPropertiesOf(c));
+                    tile.setCarpet(otherCarpet.withPropertiesOf(c));
                     tile.setChanged();
                     return true;
                 }
@@ -294,7 +294,7 @@ public class CarpetStairBlock extends ModStairBlock implements EntityBlock, IRec
     @Override
     public boolean isDefaultColor(Level level, BlockPos blockPos, BlockState blockState) {
         if (level.getBlockEntity(blockPos) instanceof CarpetedBlockTile tile) {
-            var c = tile.getHeldBlock();
+            var c = tile.getCarpet();
             return BlocksColorAPI.isDefaultColor(c.getBlock());
         }
         return false;

@@ -85,7 +85,7 @@ public class DoubleSkullBlock extends SkullBlock implements IRotatable {
     public ItemStack getCloneItemStack(BlockState state, HitResult hitResult, LevelReader world, BlockPos pos, Player player) {
         if (world.getBlockEntity(pos) instanceof DoubleSkullBlockTile tile) {
             double y = hitResult.getLocation().y;
-            boolean up = y % ((int) y) > 0.5d;
+            boolean up = y - pos.getY() > 0.5d;
             return up ? tile.getSkullItemUp() : tile.getSkullItem();
         }
         return super.getCloneItemStack(world, pos, state);
@@ -106,7 +106,7 @@ public class DoubleSkullBlock extends SkullBlock implements IRotatable {
                 tile.rotateUp(rot);
                 IRotatable.super.rotateOverAxis(state, world, pos, rot, axis, null);
             } else {
-                boolean up = hit.y % ((int) hit.y) > 0.5d;
+                boolean up = hit.y - pos.getY() > 0.5d;
                 int inc = rot == Rotation.CLOCKWISE_90 ? -1 : 1;
                 if (up) tile.rotateUpStep(inc);
                 else {

@@ -94,10 +94,10 @@ public class HangingSignTileExtension {
         if (!isCeiling) {
             if (tag.contains("left_attachment")) {
                 leftAttachment = ModBlockProperties.PostType.values()[tag.getByte("left_attachment")];
-            }
+            } else leftAttachment = null;
             if (tag.contains("right_attachment")) {
                 rightAttachment = ModBlockProperties.PostType.values()[tag.getByte("right_attachment")];
-            }
+            } else rightAttachment = null;
         }
         if (tag.contains("can_swing")) {
             canSwing = tag.getBoolean("can_swing");
@@ -129,6 +129,8 @@ public class HangingSignTileExtension {
         }
         if (direction == Direction.DOWN) {
             updateCanSwing(state, neighborState, level, pos);
+            if (level instanceof Level l)
+                l.sendBlockUpdated(pos, state, state, Block.UPDATE_CLIENTS);
         }
     }
 

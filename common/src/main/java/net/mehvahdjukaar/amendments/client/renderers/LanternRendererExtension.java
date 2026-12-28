@@ -49,7 +49,7 @@ public class LanternRendererExtension implements IThirdPersonAnimationProvider, 
         //model.leftArm.yRot = Mth.clamp(MthUtils.wrapRad(0F + model.head.yRot), -1f, 0.5);
         boolean up = ClientConfigs.LANTERN_HOLDING_UP.get();
         if (ClientConfigs.HOLDING_ANIMATION_FIXED.get()) {
-            model.leftArm.xRot = up ? -1.9f : 1;
+            model.leftArm.xRot = up ? -1.9f : -1;
         } else {
             float v = up ? -1.9f : -1.2f;
             model.leftArm.xRot = Mth.clamp(MthUtils.wrapRad(v + model.head.xRot), -2.4f, -0.5f);

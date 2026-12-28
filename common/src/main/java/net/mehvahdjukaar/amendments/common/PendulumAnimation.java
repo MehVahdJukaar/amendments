@@ -163,7 +163,7 @@ public class PendulumAnimation extends SwingAnimation {
 
         if (eVel.length() < 0.01) return false; //too little
 
-        Config config = ClientConfigs.HANGING_SIGN_CONFIG.get();
+        Config config = this.config.get();
         double eMass;
         if (config.considerEntityHitbox) {
             AABB boundingBox = entity.getBoundingBox();

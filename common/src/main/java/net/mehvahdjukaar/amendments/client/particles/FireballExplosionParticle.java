@@ -78,7 +78,7 @@ public class FireballExplosionParticle extends TextureSheetParticle {
 
         public Particle createParticle(SimpleParticleType type, ClientLevel level, double x, double y, double z, double xSpeed, double ySpeed, double zSpeed) {
             // making 3 random sub sprite sets
-            int i = level.random.nextInt(2);
+            int i = level.random.nextInt(3);
             if (i == 0) {
                 return new FireballExplosionParticle(level, x, y, z, xSpeed, this.sprites1.get());
             } else if (i == 1) {

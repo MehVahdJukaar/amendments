@@ -1,1 +1,3 @@
-- more minor fixes
+- fixed many small issues related to cauldron including a minor dupe
+- lecterns use vanilla packet to open their gui, solves a rare issue
+- added 26. textures for discs for vanilla backport

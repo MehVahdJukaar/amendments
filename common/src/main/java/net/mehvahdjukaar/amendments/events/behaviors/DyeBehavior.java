@@ -65,6 +65,9 @@ class DyeBehavior implements ItemUseOnBlock {
             } else level.playSound(player, pos, SoundEvents.DYE_USE, SoundSource.PLAYERS, 1.0F, 1.0F);
 
             if (player instanceof ServerPlayer serverPlayer) {
+                CriteriaTriggers.ITEM_USED_ON_BLOCK.trigger(serverPlayer, pos, stack);
+                serverPlayer.awardStat(Stats.ITEM_USED.get(stack.getItem()));
+
                 if (!player.isCreative()) {
                     if (isBottle) {
                         Utils.swapItem(player, hand, stack, Items.GLASS_BOTTLE.getDefaultInstance());
@@ -74,9 +77,6 @@ class DyeBehavior implements ItemUseOnBlock {
                 level.gameEvent(player, GameEvent.BLOCK_CHANGE, pos);
                 NetworkHelper.sendToAllClientPlayersInParticleRange(serverPlayer.serverLevel(), pos,
                         new ClientBoundDyeParticlesMessage(pos, color));
-
-                CriteriaTriggers.ITEM_USED_ON_BLOCK.trigger(serverPlayer, pos, stack);
-                serverPlayer.awardStat(Stats.ITEM_USED.get(stack.getItem()));
             }
             return InteractionResult.sidedSuccess(level.isClientSide);
         }

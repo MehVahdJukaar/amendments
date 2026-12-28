@@ -144,7 +144,7 @@ public abstract class AbstractCandleSkullBlock extends AbstractCandleBlock imple
     public ItemStack getCloneItemStack(BlockState state, HitResult hitResult, LevelReader world, BlockPos pos, Player player) {
         if (world.getBlockEntity(pos) instanceof CandleSkullBlockTile tile) {
             double y = hitResult.getLocation().y;
-            boolean up = y % ((int) y) > 0.5d;
+            boolean up = y - pos.getY() > 0.5d;
             return up ? tile.getCandle().getBlock().getCloneItemStack(world, pos, state) : tile.getSkullItem();
         }
         return super.getCloneItemStack(world, pos, state);
@@ -180,12 +180,12 @@ public abstract class AbstractCandleSkullBlock extends AbstractCandleBlock imple
 
                     SoundType sound = blockItem.getBlock().defaultBlockState().getSoundType();
                     level.playSound(player, pos, sound.getPlaceSound(), SoundSource.BLOCKS, (sound.getVolume() + 1.0F) / 2.0F, sound.getPitch() * 0.8F);
-                    stack.consume(1, player);
 
                     if (player instanceof ServerPlayer serverPlayer) {
                         CriteriaTriggers.ITEM_USED_ON_BLOCK.trigger(serverPlayer, pos, stack);
                     }
                     player.awardStat(Stats.ITEM_USED.get(stack.getItem()));
+                    stack.consume(1, player);
 
                     level.setBlock(pos, state.setValue(CANDLES, count + 1), 2);
 
