@@ -222,7 +222,7 @@ public final class CommonCauldronCode {
 
         SoftFluidStack cauldronFluid = getFluidOrWater(state, pos, level);
 
-        FluidAndItemCraftResult craftResult = CauldronRecipeUtils.craft(level,
+        FluidAndItemsCraftResult craftResult = CauldronRecipeUtils.craft(level,
                 state.getValue(ModCauldronBlock.BOILING), 3, cauldronFluid, ingredients);
 
         if (craftResult == null) return;
@@ -241,7 +241,7 @@ public final class CommonCauldronCode {
 
         level.gameEvent(entity, GameEvent.BLOCK_CHANGE, pos);
 
-        spawnResultItems(level, pos, List.of(craftResult.craftedItem()));
+        spawnResultItems(level, pos, craftResult.craftedItems());
         //clear items
         //all these have count of 1
         for (var e : entities) {

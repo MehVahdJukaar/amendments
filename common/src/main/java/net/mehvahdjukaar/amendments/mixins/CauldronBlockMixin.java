@@ -3,7 +3,10 @@ package net.mehvahdjukaar.amendments.mixins;
 import net.mehvahdjukaar.amendments.common.block.LiquidCauldronBlock;
 import net.mehvahdjukaar.amendments.configs.CommonConfigs;
 import net.mehvahdjukaar.amendments.reg.ModRegistry;
+import net.mehvahdjukaar.amendments.reg.ModTags;
+import net.mehvahdjukaar.moonlight.api.fluids.SoftFluidStack;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.component.DataComponentPatch;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.CauldronBlock;
@@ -22,6 +25,9 @@ public abstract class CauldronBlockMixin {
     protected void amendments$handleModdedFluid(BlockState state, Level level, BlockPos pos, Fluid fluid, CallbackInfo ci) {
         if (level.getBlockState(pos) == state && state.getBlock() == Blocks.CAULDRON) {
             //if it failed converting to water or lava
+            if (!CommonConfigs.LIQUID_CAULDRON.get()) return;
+            var sf = SoftFluidStack.fromFluid(fluid, 1, DataComponentPatch.EMPTY, level.registryAccess());
+            if (sf.isEmpty() || sf.is(ModTags.CAULDRON_BLACKLIST)) return;
             LiquidCauldronBlock block = ModRegistry.LIQUID_CAULDRON.get();
             level.setBlockAndUpdate(pos, block.defaultBlockState());
             block.receiveStalactiteDrip(block.defaultBlockState(), level, pos, fluid);

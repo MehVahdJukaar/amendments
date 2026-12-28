@@ -1,5 +1,7 @@
 package net.mehvahdjukaar.amendments.common.recipe;
 
+import net.mehvahdjukaar.amendments.configs.CommonConfigs;
+import net.mehvahdjukaar.amendments.reg.ModRegistry;
 import net.mehvahdjukaar.moonlight.api.fluids.MLBuiltinSoftFluids;
 import net.mehvahdjukaar.moonlight.api.fluids.SoftFluidStack;
 import net.minecraft.world.item.ItemStack;
@@ -17,14 +19,14 @@ public class CauldronRecipeUtils {
     public static FluidAndItemsCraftResult craftMultiple(Level level, boolean boiling, int tankCapacity, SoftFluidStack currentFluid, List<ItemStack> inputItems) {
         boolean success = false;
         CompactItemSet craftedItems = new CompactItemSet();
-        FluidAndItemCraftResult currentResult;
+        FluidAndItemsCraftResult currentResult;
         //craft all that it can
         do {
             currentResult = CauldronRecipeUtils.craft(level, boiling, tankCapacity, currentFluid, inputItems);
             if (currentResult != null) {
                 success = true;
                 currentFluid = currentResult.resultFluid();
-                craftedItems.add(currentResult.craftedItem());
+                currentResult.craftedItems().forEach(craftedItems::add);
             }
 
         } while (currentResult != null);
@@ -32,11 +34,42 @@ public class CauldronRecipeUtils {
         return FluidAndItemsCraftResult.of(craftedItems.toList(), currentFluid);
     }
 
+    //crafts as many as a single layer allows
+    @Nullable
+    public static FluidAndItemsCraftResult craft(Level level, boolean boiling, int tankCapacity,
+                                                 SoftFluidStack fluid, List<ItemStack> items) {
+        FluidAndItemCraftResult first = craftOnce(level, boiling, tankCapacity, fluid, items);
+        if (first == null) return null;
+        CompactItemSet craftedItems = new CompactItemSet();
+        craftedItems.add(first.craftedItem());
+
+        boolean usedFluid = first.resultFluid().getCount() < fluid.getCount();
+        int r = usedFluid ? getRecipesPerLayer(fluid) : 1;
+
+        //a missing ing could match some other recipe
+        for (int i = 1; i < r && items.stream().noneMatch(ItemStack::isEmpty); i++) {
+            var extra = craftOnce(level, boiling, tankCapacity, fluid, items);
+            if (extra == null) break;
+            craftedItems.add(extra.craftedItem());
+        }
+        return FluidAndItemsCraftResult.of(craftedItems.toList(), first.resultFluid());
+    }
+
+    private static int getRecipesPerLayer(SoftFluidStack fluid) {
+        if (fluid.is(ModRegistry.DYE_SOFT_FLUID)) {
+            return CommonConfigs.DYE_RECIPES_PER_LAYER.get();
+        }
+        if (fluid.is(MLBuiltinSoftFluids.POTION)) {
+            return CommonConfigs.POTION_RECIPES_PER_LAYER.get();
+        }
+        return 1;
+    }
+
     //also alters the input item states
     //decrements and uses input items
     //returns produced item and fluid to replace input fluid
     @Nullable
-    public static FluidAndItemCraftResult craft(Level level, boolean boiling, int tankCapacity,
+    private static FluidAndItemCraftResult craftOnce(Level level, boolean boiling, int tankCapacity,
                                                 SoftFluidStack fluidStack, List<ItemStack> items) {
         if (fluidStack.isEmpty()) return null;
 
