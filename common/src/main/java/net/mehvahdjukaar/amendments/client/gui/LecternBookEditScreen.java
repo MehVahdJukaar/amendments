@@ -65,6 +65,7 @@ public class LecternBookEditScreen extends BookEditScreen implements MenuAccess<
         this.saveChanges(publish, false);
     }
 
+    //server closes the menu once it got the changes. closing from here can get there before that
     public void saveChanges(boolean publish, boolean takeBook) {
         if (this.isModified) {
             this.eraseEmptyTrailingPages();
@@ -109,7 +110,7 @@ public class LecternBookEditScreen extends BookEditScreen implements MenuAccess<
         this.removeWidget(this.doneButton);
         this.doneButton = this.addRenderableWidget(Button.builder(CommonComponents.GUI_DONE, (button) -> {
             this.saveChanges(false);
-            this.onClose();
+            if (!this.isModified) this.onClose();
         }).bounds((this.width - width) / 2 + separation - 6,
                 196, width, 20).build());
 
@@ -117,7 +118,9 @@ public class LecternBookEditScreen extends BookEditScreen implements MenuAccess<
         this.finalizeButton = this.addRenderableWidget(Button.builder(Component.translatable("book.finalizeButton"), (button) -> {
             if (this.isSigning) {
                 this.saveChanges(true);
-                this.onClose();
+                if (!this.isModified) {
+                    this.onClose();
+                }
             }
 
         }).bounds(this.width / 2 - 100, 196, 98, 20).build());
@@ -179,7 +182,7 @@ public class LecternBookEditScreen extends BookEditScreen implements MenuAccess<
         if (keyCode == 335) {
             if (!this.title.isEmpty()) {
                 this.saveChanges(true);
-                this.onClose();
+                if (!this.isModified) this.onClose();
             }
 
             return true;
@@ -212,13 +215,13 @@ public class LecternBookEditScreen extends BookEditScreen implements MenuAccess<
 
     public void onInkClicked() {
         if (this.page.isSelecting()) {
-            this.page.formatSelected(ink.getChatFormatting(), null);
+            this.page.formatSelected(ink.getChatFormatting(), quill.getChatFormatting());
         }
     }
 
     public void onQuillClicked() {
         if (this.page.isSelecting()) {
-            this.page.formatSelected(null, quill.getChatFormatting());
+            this.page.formatSelected(ink.getChatFormatting(), quill.getChatFormatting());
         }
     }
 }

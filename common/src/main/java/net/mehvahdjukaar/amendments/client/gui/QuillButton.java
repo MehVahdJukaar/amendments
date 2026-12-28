@@ -24,10 +24,12 @@ public class QuillButton extends AbstractWidget {
             .map(t -> Amendments.res("textures/gui/quill/" +
                     t.name().toLowerCase(Locale.ROOT) + ".png")).toArray(ResourceLocation[]::new);
 
+    private final Runnable clickCallback;
     private int type = 0;
 
-    public QuillButton(Screen screen) {
+    public QuillButton(LecternBookEditScreen screen) {
         super(screen.width / 2 + 70, 20, 48, 144, Component.empty());
+        this.clickCallback = screen::onQuillClicked;
         this.refreshTooltip();
     }
 
@@ -45,6 +47,7 @@ public class QuillButton extends AbstractWidget {
         int inc = Screen.hasShiftDown() ? -1 : 1;
         type =  (type + inc + length) % length;
         this.refreshTooltip();
+        this.clickCallback.run();
     }
 
     @ForgeOverride
@@ -53,6 +56,7 @@ public class QuillButton extends AbstractWidget {
         int inc = (button == 0)? 1 : -1;
         type =  (type + inc + length) % length;
         this.refreshTooltip();
+        this.clickCallback.run();
     }
 
     @Override

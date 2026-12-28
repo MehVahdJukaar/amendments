@@ -108,9 +108,13 @@ public class StyledTextFieldHelper extends TextFieldHelper {
 
     @Nullable
     private String getPreviousModifier() {
+        return getModifierBefore(this.getCursorPos());
+    }
+
+    @Nullable
+    private String getModifierBefore(int pos) {
         String text = this.getMessageFn.get();
-        int cursorPos = this.getCursorPos() - 1;
-        for (int i = cursorPos; i >= 0 && i < text.length(); i--) {
+        for (int i = pos - 1; i >= 0 && i < text.length(); i--) {
             if (text.charAt(i) == TOKEN) {
                 int start = i;
                 int end = i + 2;
@@ -124,9 +128,27 @@ public class StyledTextFieldHelper extends TextFieldHelper {
     }
 
 
-    public void formatSelected(@Nullable ChatFormatting ink,@Nullable ChatFormatting quill) {
-        // get selected text
-        // remove all formatting
-        // place new formatting at the beginning
+    public void formatSelected(ChatFormatting ink, ChatFormatting quill) {
+        String text = this.getMessageFn.get();
+        int start = Math.min(this.getCursorPos(), this.getSelectionPos());
+        int end = Math.max(this.getCursorPos(), this.getSelectionPos());
+
+        while (start >= 2 && text.charAt(start - 2) == TOKEN) {
+            start -= 2;
+        }
+
+        String formatted = getModifier(ink, quill) + ChatFormatting.stripFormatting(text.substring(start, end));
+        String after = "";
+        if (end < text.length() && text.charAt(end) != TOKEN) {
+            String lastMod = getModifierBefore(end);
+            if (lastMod == null) {
+                after = getModifier(ChatFormatting.BLACK, ChatFormatting.RESET);
+            } else {
+                after = lastMod;
+            }
+        }
+        this.setSelectionRange(start, end);
+        this.insertText(formatted + after);
+        this.setSelectionRange(start + formatted.length(), start);
     }
 }

@@ -38,7 +38,6 @@
     "LargeFireballMixin",
     "LavaCauldronMixin",
     "LecternBlockEntityMixin",
-    "LecternBlockEntityUpdateMixin",
     "LivingEntityMixin",
     "MobAccessor",
     "MobMixin",

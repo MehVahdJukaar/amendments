@@ -89,6 +89,9 @@ public class ServerBoundSyncLecternBookMessage implements Message {
                         .thenAcceptAsync(consumer, level.getServer());
             }
         }
+        if (!takeBook) {
+            player.closeContainer();
+        }
     }
 
     private <T, R> CompletableFuture<R> filterTextPacket(ServerPlayer player,

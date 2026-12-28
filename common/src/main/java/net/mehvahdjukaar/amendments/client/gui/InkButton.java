@@ -28,7 +28,6 @@ public class InkButton extends AbstractWidget {
 
     public InkButton(LecternBookEditScreen screen) {
         super(screen.width / 2 - 130, 90, 52, 50, Component.empty());
-        screen.hasShiftDown();
         refreshTooltip();
         clickCallback = screen::onInkClicked;
     }

@@ -11,7 +11,6 @@ import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ContainerData;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.WritableBookItem;
-import net.minecraft.world.level.block.LecternBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.entity.LecternBlockEntity;
@@ -23,8 +22,6 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
-
-import static net.minecraft.world.level.block.LecternBlock.resetBookState;
 
 @Mixin(LecternBlockEntity.class)
 public abstract class LecternBlockEntityMixin extends BlockEntity implements Container {
@@ -119,23 +116,6 @@ public abstract class LecternBlockEntityMixin extends BlockEntity implements Con
     @Override
     public boolean canPlaceItem(int index, ItemStack stack) {
         return stack.is(ModTags.GOES_IN_LECTERN);
-    }
-
-
-
-    @Override
-    public void setChanged() {
-        super.setChanged();
-        if (level != null) {
-            BlockState state = this.getBlockState();
-            //not using has book so it works on more tags
-            boolean hasBook = !this.getItem(0).isEmpty();
-            if (state.getValue(LecternBlock.HAS_BOOK) != hasBook) {
-                //set changed might be the only method called after say a hopper changes the content of this so we might beed to udpate the state
-                resetBookState(null, level, worldPosition, getBlockState(), hasBook);
-            }
-        }
-        //this.level.sendBlockUpdated(this.worldPosition, this.getBlockState(), this.getBlockState(), 3);
     }
 
 }
